@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page_title">عبده عويس | معرض أعمال مونتاج الفيديو</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme">
+    <!-- Background Glows -->
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <!-- Right: Logo -->
+            <div class="logo">
+                <a href="#" class="logo-link" data-i18n="logo_text">عبده عويس</a>
+            </div>
+
+            <!-- Center: Navigation Menu -->
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#home" class="nav-item" data-target="home" data-i18n="nav_home">الرئيسية</a></li>
+                    <li><a href="#about" class="nav-item" data-target="about" data-i18n="nav_about">نبذة</a></li>
+                    <li><a href="#portfolio" class="nav-item active" data-target="portfolio"
+                            data-i18n="nav_portfolio"><span class="dot-indicator"></span>معرض الأعمال</a></li>
+                    <li><a href="#courses" class="nav-item nav-courses-btn" data-target="courses"
+                            data-i18n="nav_courses"><i class="fa-solid fa-graduation-cap"></i> الكورسات</a></li>
+                </ul>
+            </nav>
+
+            <!-- Left: Action Controls -->
+            <div class="header-actions">
+                <a href="https://wa.me/201505627204" target="_blank" class="btn btn-login" data-i18n="whatsapp_btn"><i
+                        class="fa-brands fa-whatsapp"></i> تواصل واتساب</a>
+                <button class="btn btn-lang" id="langToggleBtn"><i class="fa-solid fa-globe"></i> EN</button>
+                <button class="btn btn-theme-toggle" id="themeToggle"><i class="fa-regular fa-moon"></i></button>
+                <!-- Mobile Menu Toggle Button -->
+                <button class="btn btn-mobile-toggle" id="mobileMenuToggle"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <div class="mobile-menu-content">
+            <button class="close-mobile-menu" id="closeMobileMenu"><i class="fa-solid fa-xmark"></i></button>
+            <div class="mobile-logo">عبده عويس</div>
+            <ul class="mobile-nav-list">
+                <li><a href="#home" class="mobile-nav-item" data-target="home" data-i18n="nav_home">الرئيسية</a></li>
+                <li><a href="#about" class="mobile-nav-item" data-target="about" data-i18n="nav_about">نبذة</a></li>
+                <li><a href="#portfolio" class="mobile-nav-item active" data-target="portfolio"
+                        data-i18n="nav_portfolio">معرض الأعمال</a></li>
+                <li><a href="#courses" class="mobile-nav-item mobile-courses-btn" data-target="courses"
+                        data-i18n="nav_courses"><i class="fa-solid fa-graduation-cap"></i> الكورسات</a></li>
+            </ul>
+            <div class="mobile-actions">
+                <a href="https://wa.me/201505627204" target="_blank" class="btn btn-login w-full"
+                    data-i18n="whatsapp_btn"><i class="fa-brands fa-whatsapp"></i> تواصل واتساب</a>
+                <button class="btn btn-lang w-full" id="mobileLangToggleBtn"><i class="fa-solid fa-globe"></i>
+                    EN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Sections Container -->
+    <main class="main-content">
+
+        <!-- 1. HOME SECTION -->
+        <section id="home" class="content-section">
+            <div class="container hero-home-container">
+                <div class="hero-home-text">
+                    <span class="welcome-badge scroll-reveal reveal-fade-up" data-i18n="hero_welcome">مرحباً بك في موقعي 👋</span>
+                    <h1 class="hero-title scroll-reveal reveal-fade-up delay-100" data-i18n="hero_title_name">أهلاً، أنا <span class="gradient-text">عبده
+                            عويس</span></h1>
+                    <h2 class="hero-subtitle scroll-reveal reveal-fade-up delay-200" data-i18n="hero_subtitle">صناعة فيديوهات عالية التأثير للعلامات التجارية،
+                        صناع المحتوى، والشركات</h2>
+                    <p class="hero-description scroll-reveal reveal-fade-up delay-300" data-i18n="hero_desc">
+                        مونتير فيديو محترف بخبرة في الريلز، مونتاج العقارات، البروموهات، والإعلانات القصيرة، مع تركيز
+                        على الإيقاع السريع، الألوان، الصوت، والكابشن لجعل كل فيديو أكثر جذبًا واحترافية.
+                    </p>
+                    <div class="hero-home-actions scroll-reveal reveal-fade-up delay-400">
+                        <a href="#portfolio" class="btn btn-primary" onclick="switchSection('portfolio')"
+                            data-i18n="hero_portfolio_btn">تصفح الأعمال <i class="fa-solid fa-arrow-left"></i></a>
+                        <a href="#about" class="btn btn-outline" onclick="switchSection('about')"
+                            data-i18n="hero_about_btn">تعرف عليّ <i class="fa-regular fa-id-card"></i></a>
+                    </div>
+                    <!-- Stats Grid -->
+                    <div class="stats-grid scroll-reveal reveal-fade-up delay-500">
+                        <div class="stat-card">
+                            <span class="stat-num" data-i18n="stat_projects_num">+50</span>
+                            <span class="stat-label" data-i18n="stat_projects_lbl">فيديو مونتاج</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-num" data-i18n="stat_clients_num">+30</span>
+                            <span class="stat-label" data-i18n="stat_clients_lbl">عميل سعيد</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-num" data-i18n="stat_experience_num">+4</span>
+                            <span class="stat-label" data-i18n="stat_experience_lbl">سنوات خبرة</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-home-image scroll-reveal reveal-scale delay-200">
+                    <div class="avatar-glow-wrapper">
+                        <!-- Profile Image Avatar -->
+                        <div class="avatar-placeholder">
+                            <img src="assets/abdophoto.jpg" alt="عبده عويس"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <i class="fa-solid fa-video" style="display: none;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT SECTION -->
+        <section id="about" class="content-section">
+            <div class="container section-container">
+                <div class="about-hero-grid">
+                    <!-- Column 1: Image & floating badges -->
+                    <div class="about-image-column scroll-reveal reveal-scale">
+                        <div class="about-image-wrapper">
+                            <!-- Floating concentric borders -->
+                            <div class="circle-border circle-outer"></div>
+                            <div class="circle-border circle-inner"></div>
+
+                            <!-- Main Image Frame -->
+                            <div class="about-image-frame">
+                                <img src="assets/abdophoto.jpg" alt="عبده عويس"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <i class="fa-solid fa-video" style="display: none;"></i>
+                            </div>
+
+                            <!-- Floating badge cards -->
+                            <div class="floating-badge-card badge-left">
+                                <div class="badge-icon"><i class="fa-solid fa-star"></i></div>
+                                <div class="badge-text">
+                                    <span class="badge-val">+4 Years</span>
+                                    <span class="badge-lbl" data-i18n="badge_exp_lbl">خبرة مونتاج</span>
+                                </div>
+                            </div>
+                            <div class="floating-badge-card badge-right">
+                                <div class="badge-icon bg-green-gradient"><i class="fa-solid fa-check"></i></div>
+                                <div class="badge-text">
+                                    <span class="badge-val">100%</span>
+                                    <span class="badge-lbl" data-i18n="badge_sat_lbl">رضا العملاء</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Text biography and tags -->
+                    <div class="about-text-column">
+                        <span class="welcome-badge scroll-reveal reveal-fade-up" data-i18n="about_badge">👋 تعرف عليّ</span>
+                        <h1 class="about-hero-title scroll-reveal reveal-fade-up delay-100"><span class="gradient-text" data-i18n="about_title_name">عبده
+                                عويس</span></h1>
+                        <p class="about-hero-description scroll-reveal reveal-fade-up delay-200" data-i18n="about_story_desc_1">
+                            أنا عبده عويس، مونتير فيديو محترف بخبرة واسعة في تحويل المشاهد الخام إلى قصص مرئية جذابة
+                            ومؤثرة. أعمل على مساعدة الشركات، صناع المحتوى، والوكالات العقارية في زيادة تفاعل جمهورهم
+                            وتحقيق أهدافهم التسويقية من خلال فيديوهات احترافية سريعة الإيقاع وتصاميم صوتية مميزة.
+                        </p>
+                        <p class="about-hero-description scroll-reveal reveal-fade-up delay-300" data-i18n="about_story_desc_2">
+                            أركز دائمًا على ضبط الإيقاع، تناسق الألوان، هندسة الصوت النقية، وإضافة الكابشنز الاحترافية
+                            لضمان أن كل فيديو يحوز على اهتمام المشاهد من الثانية الأولى حتى الأخيرة.
+                        </p>
+
+                        <!-- Specialities tag list -->
+                        <div class="about-tags-list scroll-reveal reveal-fade-up delay-400">
+                            <span class="about-tag">Reels Editing</span>
+                            <span class="about-tag">Real Estate Videos</span>
+                            <span class="about-tag">Promo Videos</span>
+                            <span class="about-tag">Social Media Ads</span>
+                            <span class="about-tag">YouTube Editing</span>
+                            <span class="about-tag">Color Grading</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialties & Skills Grid -->
+                <div class="about-skills-section scroll-reveal reveal-fade-up">
+                    <h3 class="about-sub-title" data-i18n="about_skills_title">المهارات والبرامج</h3>
+                    <div class="skills-grid">
+                        <div class="skill-pill"><i class="fa-solid fa-film text-purple"></i> <span
+                                data-i18n="skill_premiere">بريمير | Premiere Pro</span></div>
+                        <div class="skill-pill"><i class="fa-solid fa-wand-magic-sparkles text-pink"></i> <span
+                                data-i18n="skill_ae">أفتر إفكتس | After Effects</span></div>
+                        <div class="skill-pill"><i class="fa-solid fa-circle-notch text-orange"></i> <span
+                                data-i18n="skill_resolve">داڤينشي ريزولف | DaVinci Resolve</span></div>
+                        <div class="skill-pill"><i class="fa-solid fa-volume-high text-blue"></i> <span
+                                data-i18n="skill_audition">أوديشن | Audition</span></div>
+                        <div class="skill-pill"><i class="fa-solid fa-palette text-yellow"></i> <span
+                                data-i18n="skill_color">تعديل الألوان | Color Grading</span></div>
+                        <div class="skill-pill"><i class="fa-solid fa-music text-green"></i> <span
+                                data-i18n="skill_sound">الهندسة الصوتية | Sound Design</span></div>
+                        <div class="skill-pill"><i class="fa-solid fa-closed-captioning text-cyan"></i> <span
+                                data-i18n="skill_captions">كابشنز وتأثيرات | Captions & VFX</span></div>
+                        <div class="skill-pill"><i class="fa-solid fa-bolt text-red"></i> <span
+                                data-i18n="skill_pacing">إيقاع سريع | Dynamic Pacing</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PORTFOLIO SECTION -->
+        <section id="portfolio" class="content-section active">
+
+            <!-- A. PORTFOLIO MAIN VIEW: Title and Categories (6 Services) -->
+            <div id="portfolioMainView" class="portfolio-view-container">
+                <!-- Portfolio Hero -->
+                <div class="portfolio-hero">
+                    <div class="container hero-container text-center">
+                        <div class="badge-wrapper scroll-reveal reveal-fade-up">
+                            <span class="portfolio-badge" data-i18n="portfolio_badge"><i
+                                    class="fa-solid fa-clapperboard"></i> أعمالي</span>
+                        </div>
+                        <h1 class="portfolio-main-title gradient-text scroll-reveal reveal-fade-up delay-100" data-i18n="portfolio_title">
+                            معرض الأعمال</h1>
+                        <p class="portfolio-description-text scroll-reveal reveal-fade-up delay-200" data-i18n="portfolio_desc">شاهد أحدث
+                            أعمالي في مختلف مجالات المونتاج</p>
+                    </div>
+                </div>
+
+                <!-- Categories Area -->
+                <div class="categories-section">
+                    <div class="container text-center">
+                        <h2 class="categories-title scroll-reveal reveal-fade-up"><span class="emoji">🎨</span> <span
+                                data-i18n="categories_title">اختر مجال العمل</span></h2>
+                        <p class="categories-subtitle scroll-reveal reveal-fade-up delay-100" data-i18n="categories_subtitle">اضغط على أي كرت لمشاهدة الأعمال
+                        </p>
+
+                        <!-- Categories Cards Grid -->
+                        <div class="categories-grid">
+                            <!-- Card 1: Reels Editing -->
+                            <div class="category-card scroll-reveal reveal-fade-up delay-100" data-category="reels">
+                                <div class="card-glow-bg"></div>
+                                <div class="category-icon-wrapper purple-gradient-icon">
+                                    <i class="fa-solid fa-mobile-screen-button"></i>
+                                </div>
+                                <h3 class="category-card-title" data-i18n="cat_reels_title">مونتاج الريلز</h3>
+                                <p class="category-card-desc" data-i18n="cat_reels_desc">فيديوهات قصيرة سريعة وجذابة
+                                    لمنصات إنستغرام، تيك توك، فيسبوك، ويوتيوب شورتس.</p>
+                                <span class="category-count" data-i18n="cat_reels_count">2 فيديوهات</span>
+                            </div>
+
+                            <!-- Card 2: Real Estate -->
+                            <div class="category-card scroll-reveal reveal-fade-up delay-200" data-category="realestate">
+                                <div class="card-glow-bg"></div>
+                                <div class="category-icon-wrapper blue-gradient-icon">
+                                    <i class="fa-solid fa-house-chimney"></i>
+                                </div>
+                                <h3 class="category-card-title" data-i18n="cat_realestate_title">فيديوهات العقارات</h3>
+                                <p class="category-card-desc" data-i18n="cat_realestate_desc">فيديوهات عقارية سينمائية،
+                                    جولات داخلية، بروموهات للعقارات الفاخرة، وإعلانات السوشيال ميديا.</p>
+                                <span class="category-count" data-i18n="cat_realestate_count">2 فيديوهات</span>
+                            </div>
+
+                            <!-- Card 3: Promos -->
+                            <div class="category-card scroll-reveal reveal-fade-up delay-300" data-category="promos">
+                                <div class="card-glow-bg"></div>
+                                <div class="category-icon-wrapper green-gradient-icon">
+                                    <i class="fa-solid fa-bullhorn"></i>
+                                </div>
+                                <h3 class="category-card-title" data-i18n="cat_promos_title">بروموهات ترويجية</h3>
+                                <p class="category-card-desc" data-i18n="cat_promos_desc">فيديوهات ترويجية احترافية
+                                    للعلامات التجارية، المنتجات، الخدمات، والشركات.</p>
+                                <span class="category-count" data-i18n="cat_promos_count">2 فيديوهات</span>
+                            </div>
+
+                            <!-- Card 4: Ads -->
+                            <div class="category-card scroll-reveal reveal-fade-up delay-400" data-category="ads">
+                                <div class="card-glow-bg"></div>
+                                <div class="category-icon-wrapper purple-gradient-icon">
+                                    <i class="fa-solid fa-rectangle-ad"></i>
+                                </div>
+                                <h3 class="category-card-title" data-i18n="cat_ads_title">إعلانات سوشيال ميديا</h3>
+                                <p class="category-card-desc" data-i18n="cat_ads_desc">فيديوهات عالية التأثير مصممة لجذب
+                                    الانتباه وزيادة التفاعل والتحويلات.</p>
+                                <span class="category-count" data-i18n="cat_ads_count">2 فيديوهات</span>
+                            </div>
+
+                            <!-- Card 5: YouTube -->
+                            <div class="category-card scroll-reveal reveal-fade-up delay-500" data-category="youtube">
+                                <div class="card-glow-bg"></div>
+                                <div class="category-icon-wrapper blue-gradient-icon">
+                                    <i class="fa-brands fa-youtube"></i>
+                                </div>
+                                <h3 class="category-card-title" data-i18n="cat_youtube_title">مونتاج اليوتيوب</h3>
+                                <p class="category-card-desc" data-i18n="cat_youtube_desc">مونتاج احترافي للفيديوهات
+                                    الطويلة، مقدمات، كابشنز، ضبط الإيقاع، هندسة الصوت، وتصحيح الألوان.</p>
+                                <span class="category-count" data-i18n="cat_youtube_count">2 فيديوهات</span>
+                            </div>
+
+                            <!-- Card 6: Color & Sound -->
+                            <div class="category-card scroll-reveal reveal-fade-up delay-600" data-category="colorsound">
+                                <div class="card-glow-bg"></div>
+                                <div class="category-icon-wrapper green-gradient-icon">
+                                    <i class="fa-solid fa-sliders"></i>
+                                </div>
+                                <h3 class="category-card-title" data-i18n="cat_colorsound_title">تنسيق الألوان والصوت
+                                </h3>
+                                <p class="category-card-desc" data-i18n="cat_colorsound_desc">تحسين المظهر والصوت
+                                    النهائي لكل فيديو بألوان احترافية، صوت نقي، موسيقى ومؤثرات صوتية مميزة.</p>
+                                <span class="category-count" data-i18n="cat_colorsound_count">2 فيديوهات</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B. PORTFOLIO DETAIL VIEW: Inner section shown upon clicking category -->
+            <div id="portfolioDetailView" class="portfolio-view-container hidden">
+                <div class="container">
+                    <!-- Back navigation row matching screenshot -->
+                    <div class="detail-back-bar scroll-reveal reveal-fade-up">
+                        <button class="btn-back-portfolio" id="backToPortfolioBtn">
+                            <i class="fa-solid fa-arrow-left"></i> <span data-i18n="back_btn">رجوع</span>
+                        </button>
+                    </div>
+
+                    <!-- Category Title Header matching screenshot -->
+                    <div class="detail-category-header scroll-reveal reveal-fade-up delay-100">
+                        <!-- Icon (Gets blue-gradient background in CSS) -->
+                        <div class="detail-cat-icon-box" id="detailCatIcon">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <div class="detail-cat-text-info">
+                            <h2 class="detail-cat-title" id="detailCatTitle">المونتاج</h2>
+                            <span class="detail-cat-count" id="detailCatCount">20 فيديو</span>
+                        </div>
+                    </div>
+
+                    <!-- Projects Grid containing actual video portfolio cards -->
+                    <div class="projects-section">
+                        <div class="projects-grid" id="projectsGrid">
+                            <!-- Project 1 (Reels) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="reels">
+                                <div class="project-img-wrapper">
+                                    <div class="project-placeholder-img web-img-1">
+                                        <i class="fa-solid fa-play play-overlay-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <span class="project-tag" data-i18n="cat_reels_title">مونتاج الريلز</span>
+                                    <h4 class="project-title" data-i18n="proj1_title">ريلز إنستغرام لمدرب لياقة بدنية
+                                    </h4>
+                                    <p class="project-desc" data-i18n="proj1_desc">فيديو ريلز سريع يعتمد على الكابشنز
+                                        الملونة والتأثيرات الصوتية الديناميكية لزيادة نسبة المشاهدة والتفاعل.</p>
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
+                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 2 (Reels) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="reels">
+                                <div class="project-img-wrapper">
+                                    <div class="project-placeholder-img design-img-2">
+                                        <i class="fa-solid fa-play play-overlay-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <span class="project-tag" data-i18n="cat_reels_title">مونتاج الريلز</span>
+                                    <h4 class="project-title" data-i18n="proj7_title">ريلز بودكاست تقني لصانع محتوى</h4>
+                                    <p class="project-desc" data-i18n="proj7_desc">تعديل فيديو بودكاست قصير مع إدخال
+                                        مقاطع بي رول (B-Roll) مناسبة وتكبير بؤرة الكاميرا لمواكبة حديث المتكلم.</p>
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
+                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 3 (Real Estate) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate">
+                                <div class="project-img-wrapper">
+                                    <div class="project-placeholder-img design-img-1">
+                                        <i class="fa-solid fa-play play-overlay-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span>
+                                    <h4 class="project-title" data-i18n="proj2_title">عرض سينمائي لفيلا فاخرة بالتجمع
+                                        الخامس</h4>
+                                    <p class="project-desc" data-i18n="proj2_desc">مونتاج جولة عقارية سينمائية مع تصحيح
+                                        ألوان دافئ وانتقالات كاميرا سلسة تعكس فخامة وتفاصيل الفيلا.</p>
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
+                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 4 (Real Estate) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate">
+                                <div class="project-img-wrapper">
+                                    <div class="project-placeholder-img web-img-2">
+                                        <i class="fa-solid fa-play play-overlay-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span>
+                                    <h4 class="project-title" data-i18n="proj8_title">جولة داخلية لشقة مودرن بمدينتي
+                                    </h4>
+                                    <p class="project-desc" data-i18n="proj8_desc">مونتاج فيديو جولة عقارية سريع ومناسب
+                                        لإنستغرام، يبرز جمال الإضاءة الطبيعية وتفاصيل الديكور الحديث للشقة.</p>
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
+                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 5 (Promos) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="promos">
+                                <div class="project-img-wrapper">
+                                    <div class="project-placeholder-img video-img-1">
+                                        <i class="fa-solid fa-play play-overlay-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <span class="project-tag" data-i18n="cat_promos_title">بروموهات ترويجية</span>
+                                    <h4 class="project-title" data-i18n="proj3_title">فيديو إطلاق تطبيق توصيل جديد</h4>
+                                    <p class="project-desc" data-i18n="proj3_desc">برومو حماسي يعرض واجهة التطبيق وطريقة
+                                        الاستخدام مع إضافة تأثيرات بصرية متقدمة ومؤثرات صوتية ملائمة.</p>
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
+                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 6 (Promos) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="promos">
+                                <div class="project-img-wrapper">
+                                    <div class="project-placeholder-img design-img-2">
+                                        <i class="fa-solid fa-play play-overlay-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <span class="project-tag" data-i18n="cat_promos_title">بروموهات ترويجية</span>
+                                    <h4 class="project-title" data-i18n="proj9_title">برومو تعريفي لكوفي شوب راقي</h4>
+                                    <p class="project-desc" data-i18n="proj9_desc">مونتاج فيديو تعريفي يعتمد على لقطات
+                                        بطيئة (Slow motion) لتحضير القهوة، لإبراز الأجواء الهادئة والراقية للمكان.</p>
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
+                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 7 (Ads) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="ads">
+                                <div class="project-img-wrapper">
+                                    <div class="project-placeholder-img web-img-2">
+                                        <i class="fa-solid fa-play play-overlay-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <span class="project-tag" data-i18n="cat_ads_title">إعلانات سوشيال ميديا</span>
+                                    <h4 class="project-title" data-i18n="proj4_title">إعلان فيسبوك لبراند عطور عالمي
+                                    </h4>
+                                    <p class="project-desc" data-i18n="proj4_desc">مونتاج إعلاني جذاب يعتمد على اللقطات
+                                        القريبة الفاخرة، التلوين السينمائي المميز، والموسيقى الهادئة المترابطة مع
+                                        الإيقاع.</p>
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
+                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 8 (Ads) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="ads">
+                                <div class="project-img-wrapper">
+                                    <div class="project-placeholder-img design-img-1">
+                                        <i class="fa-solid fa-play play-overlay-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <span class="project-tag" data-i18n="cat_ads_title">إعلانات سوشيال ميديا</span>
+                                    <h4 class="project-title" data-i18n="proj10_title">إعلان ترويجي لمتجر ملابس شبابي
+                                    </h4>
+                                    <p class="project-desc" data-i18n="proj10_desc">مونتاج فيديو تسويقي مليء بالحركات
+                                        السريعة والتأثيرات المبتكرة لعرض تشكيلة الملابس الصيفية الجديدة وزيادة المبيعات.
+                                    </p>
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
+                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 9 (YouTube) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="youtube">
+                                <div class="project-img-wrapper">
+                                    <div class="project-placeholder-img design-img-2">
+                                        <i class="fa-solid fa-play play-overlay-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <span class="project-tag" data-i18n="cat_youtube_title">مونتاج اليوتيوب</span>
+                                    <h4 class="project-title" data-i18n="proj5_title">فلوغ سفر سياحي في ماليزيا (15
+                                        دقيقة)</h4>
+                                    <p class="project-desc" data-i18n="proj5_desc">ترتيب وتنظيم المشاهد الطويلة، ضبط
+                                        الإيقاع، إزالة الفراغات، إضافة مؤثرات صوتية وتلوين يبعث الحياة في مشاهد الطبيعة
+                                        الساحرة.</p>
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
+                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 10 (YouTube) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="youtube">
+                                <div class="project-img-wrapper">
+                                    <div class="project-placeholder-img video-img-1">
+                                        <i class="fa-solid fa-play play-overlay-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <span class="project-tag" data-i18n="cat_youtube_title">مونتاج اليوتيوب</span>
+                                    <h4 class="project-title" data-i18n="proj11_title">فيديو تعليمي لتبسيط هندسة
+                                        البرمجيات</h4>
+                                    <p class="project-desc" data-i18n="proj11_desc">مونتاج فيديو شرح طويل مع تقطيع مميز
+                                        لحذف التأتأة، وإدراج صور تعبيرية ونصوص توضيحية لزيادة تركيز الطالب.</p>
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
+                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 11 (Color & Sound) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="colorsound">
+                                <div class="project-img-wrapper">
+                                    <div class="project-placeholder-img web-img-1">
+                                        <i class="fa-solid fa-play play-overlay-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <span class="project-tag" data-i18n="cat_colorsound_title">تنسيق الألوان
+                                        والصوت</span>
+                                    <h4 class="project-title" data-i18n="proj6_title">تصحيح ألوان وهندسة صوتية لفيلم
+                                        قصير</h4>
+                                    <p class="project-desc" data-i18n="proj6_desc">معالجة المشاهد المصورة بكاميرات
+                                        متعددة لتوحيد الألوان، وتوزيع الصوت مع فلاتر لتنقية الكلام والمؤثرات المحيطة.
+                                    </p>
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
+                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Project 12 (Color & Sound) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="colorsound">
+                                <div class="project-img-wrapper">
+                                    <div class="project-placeholder-img design-img-1">
+                                        <i class="fa-solid fa-play play-overlay-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="project-info">
+                                    <span class="project-tag" data-i18n="cat_colorsound_title">تنسيق الألوان
+                                        والصوت</span>
+                                    <h4 class="project-title" data-i18n="proj12_title">تعديل الصوت والترددات لمشهد أكشن
+                                    </h4>
+                                    <p class="project-desc" data-i18n="proj12_desc">هندسة وتصميم المؤثرات الصوتية
+                                        (Foley) لمشهد قتال أكشن، وضبط توازن الأصوات الخلفية مع صوت الضربات والانفجارات.
+                                    </p>
+                                    <div class="project-links">
+                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
+                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. COURSES SECTION -->
+        <section id="courses" class="content-section">
+            <div class="container section-container">
+                <div class="section-header">
+                    <span class="section-badge scroll-reveal reveal-fade-up" data-i18n="course_badge">🎓 منصة الكورسات</span>
+                    <h2 class="section-title scroll-reveal reveal-fade-up delay-100"><span data-i18n="course_title">دوراتي التعليمية</span></h2>
+                    <p class="section-subtitle scroll-reveal reveal-fade-up delay-200" data-i18n="course_desc">تعلم أسرار المونتاج الاحترافي، ضبط الألوان،
+                        والهندسة الصوتية لتبدأ مسيرتك كمونتير محترف.</p>
+                </div>
+
+                <div class="courses-grid">
+                    <!-- Course 1 -->
+                    <div class="course-card scroll-reveal reveal-fade-up delay-300">
+                        <div class="course-badge">Best Seller 🔥</div>
+                        <div class="course-img-wrapper">
+                            <div class="course-placeholder-img c-img-1">
+                                <i class="fa-solid fa-photo-film"></i>
+                            </div>
+                        </div>
+                        <div class="course-body">
+                            <div class="course-meta">
+                                <span><i class="fa-regular fa-clock"></i> 20 ساعة</span>
+                                <span><i class="fa-regular fa-star text-yellow"></i> 4.9 (85 تقييم)</span>
+                            </div>
+                            <h3 class="course-title" data-i18n="course1_title">دليل المونتاج الاحترافي ببرنامج Premiere
+                                Pro</h3>
+                            <p class="course-desc" data-i18n="course1_desc">تعلم أساسيات وقواعد المونتاج الاحترافي،
+                                والقص، وضبط الصوت، وبناء الإيقاع البصري الجذاب.</p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="price-now">39$</span>
+                                    <span class="price-old">79$</span>
+                                </div>
+                                <a href="https://wa.me/201505627204" target="_blank" class="btn btn-course-enroll"
+                                    data-i18n="enroll_btn">اشترك الآن <i class="fa-solid fa-chevron-left"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course 2 -->
+                    <div class="course-card scroll-reveal reveal-fade-up delay-400">
+                        <div class="course-badge">New ✨</div>
+                        <div class="course-img-wrapper">
+                            <div class="course-placeholder-img c-img-2">
+                                <i class="fa-solid fa-palette"></i>
+                            </div>
+                        </div>
+                        <div class="course-body">
+                            <div class="course-meta">
+                                <span><i class="fa-regular fa-clock"></i> 15 ساعة</span>
+                                <span><i class="fa-regular fa-star text-yellow"></i> 4.8 (30 تقييم)</span>
+                            </div>
+                            <h3 class="course-title" data-i18n="course2_title">أسرار تصحيح وتلوين الفيديو في DaVinci
+                                Resolve</h3>
+                            <p class="course-desc" data-i18n="course2_desc">احترف تلوين المشاهد، تصحيح الإضاءة، وجعل
+                                فيديوهاتك تبدو سينمائية وجذابة للعين.</p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="price-now">29$</span>
+                                    <span class="price-old">59$</span>
+                                </div>
+                                <a href="https://wa.me/201505627204" target="_blank" class="btn btn-course-enroll"
+                                    data-i18n="enroll_btn">اشترك الآن <i class="fa-solid fa-chevron-left"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course 3 -->
+                    <div class="course-card scroll-reveal reveal-fade-up delay-500">
+                        <div class="course-img-wrapper">
+                            <div class="course-placeholder-img c-img-3">
+                                <i class="fa-solid fa-mobile-screen"></i>
+                            </div>
+                        </div>
+                        <div class="course-body">
+                            <div class="course-meta">
+                                <span><i class="fa-regular fa-clock"></i> 12 ساعة</span>
+                                <span><i class="fa-regular fa-star text-yellow"></i> 4.7 (55 تقييم)</span>
+                            </div>
+                            <h3 class="course-title" data-i18n="course3_title">مونتاج الفيديوهات القصيرة (Reels &
+                                TikTok)</h3>
+                            <p class="course-desc" data-i18n="course3_desc">تعلم كيفية صناعة فيديوهات قصيرة سريعة
+                                الانتشار مع إضافة مؤثرات صوتية وتأثيرات بصرية جذابة.</p>
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="price-now">19$</span>
+                                    <span class="price-old">39$</span>
+                                </div>
+                                <a href="https://wa.me/201505627204" target="_blank" class="btn btn-course-enroll"
+                                    data-i18n="enroll_btn">اشترك الآن <i class="fa-solid fa-chevron-left"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions">
+        <!-- Floating Course Button -->
+        <a href="#courses" class="floating-btn btn-floating-courses" onclick="switchSection('courses')"
+            title="الكورسات">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </a>
+        <!-- Floating Contact WhatsApp Button -->
+        <a href="https://wa.me/201505627204" target="_blank" class="floating-btn btn-floating-mail"
+            title="تواصل معي عبر الواتساب">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="contact-modal" id="contactModal">
+        <div class="contact-modal-content">
+            <button class="close-modal" id="closeContactBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2 data-i18n="contact_modal_title">📬 تواصل معي</h2>
+                <p data-i18n="contact_modal_subtitle">يسعدني تلقي رسالتك، سأقوم بالرد عليك في أقرب وقت ممكن.</p>
+            </div>
+            <form class="contact-form" id="contactForm"
+                onsubmit="event.preventDefault(); alert(document.documentElement.lang === 'en' ? 'Your message has been sent successfully!' : 'تم إرسال رسالتك بنجاح!'); document.getElementById('contactModal').classList.remove('active');">
+                <div class="form-group">
+                    <label for="name" data-i18n="contact_label_name">الاسم</label>
+                    <input type="text" id="name" required placeholder="أدخل اسمك الكريم"
+                        data-i18n-placeholder="contact_placeholder_name">
+                </div>
+                <div class="form-group">
+                    <label for="email" data-i18n="contact_label_email">البريد الإلكتروني</label>
+                    <input type="email" id="email" required placeholder="name@example.com"
+                        data-i18n-placeholder="contact_placeholder_email">
+                </div>
+                <div class="form-group">
+                    <label for="message" data-i18n="contact_label_message">الرسالة</label>
+                    <textarea id="message" rows="4" required placeholder="اكتب تفاصيل رسالتك هنا..."
+                        data-i18n-placeholder="contact_placeholder_message"></textarea>
+                </div>
+                <button type="submit" class="btn btn-submit-message w-full" data-i18n="contact_submit_btn">إرسال الرسالة
+                    <i class="fa-regular fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer scroll-reveal reveal-fade-up">
+        <div class="container text-center">
+            <p class="footer-copyright" data-i18n="footer_text">&copy; 2026 عبده عويس. جميع الحقوق محفوظة.</p>
+            <div class="footer-socials">
+                <a href="https://wa.me/201505627204" target="_blank" title="WhatsApp"><i
+                        class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/geedoo19/" target="_blank" title="Instagram"><i
+                        class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@geedoo26?_r=1&_t=ZS-96tlJQcKbNk" target="_blank" title="TikTok"><i
+                        class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Script -->
+    <script src="app.js"></script>
+</body>
+
+</html>
