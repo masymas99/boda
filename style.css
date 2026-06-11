@@ -2292,11 +2292,30 @@ html[dir="ltr"] .about-hero-grid {
     overflow: hidden;
     box-shadow: var(--shadow-lg), 0 0 50px rgba(139, 92, 246, 0.2);
     transform: scale(0.9);
-    transition: transform var(--transition-normal);
+    transition: transform var(--transition-normal), width var(--transition-normal);
 }
 
 .video-modal.active .video-modal-content {
     transform: scale(1);
+}
+
+/* Make sure horizontal modal doesn't overflow height on landscape or short viewports */
+@media (min-aspect-ratio: 16/9) {
+    .video-modal:not(.modal-vertical) .video-modal-content {
+        width: 120vh; /* Scaled to fit landscape height cleanly */
+        max-width: 90%;
+    }
+}
+
+/* Portrait Modal (9:16) styling for vertical videos (Reels) */
+.video-modal.modal-vertical .video-modal-content {
+    width: 45vh; /* Responsive width scaled to viewport height (80vh * 9/16 = 45vh) */
+    max-width: 90vw; /* Keep it responsive on extremely narrow screens */
+    border-radius: 20px;
+}
+
+.video-modal.modal-vertical .video-container {
+    padding-bottom: 177.77%; /* 9:16 aspect ratio */
 }
 
 .close-video-modal {
@@ -2328,6 +2347,7 @@ html[dir="ltr"] .about-hero-grid {
     padding-bottom: 56.25%; /* 16:9 aspect ratio */
     height: 0;
     overflow: hidden;
+    transition: padding-bottom var(--transition-normal);
 }
 
 .video-container iframe {

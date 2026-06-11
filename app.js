@@ -656,6 +656,15 @@ document.addEventListener('DOMContentLoaded', () => {
                         const playHandler = (e) => {
                             e.preventDefault();
                             e.stopPropagation();
+
+                            // Check if portrait
+                            const isPortrait = card.getAttribute('data-portrait') === 'true' || card.getAttribute('data-cat') === 'reels';
+                            if (isPortrait) {
+                                videoModal.classList.add('modal-vertical');
+                            } else {
+                                videoModal.classList.remove('modal-vertical');
+                            }
+
                             videoIframe.src = embedUrl;
                             videoModal.classList.add('active');
                         };
@@ -679,6 +688,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (closeVideoModal) {
             closeVideoModal.addEventListener('click', () => {
                 videoModal.classList.remove('active');
+                videoModal.classList.remove('modal-vertical');
                 videoIframe.src = '';
             });
         }
@@ -686,6 +696,7 @@ document.addEventListener('DOMContentLoaded', () => {
         videoModal.addEventListener('click', (e) => {
             if (e.target === videoModal) {
                 videoModal.classList.remove('active');
+                videoModal.classList.remove('modal-vertical');
                 videoIframe.src = '';
             }
         });
