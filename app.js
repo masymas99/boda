@@ -306,7 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const backToPortfolioBtn = document.getElementById('backToPortfolioBtn');
 
     // --- Tab Switching Logic ---
-    function switchSection(targetId) {
+    function switchSection(targetId, updateHistory = true) {
         const targetSection = document.getElementById(targetId);
         if (targetSection && targetSection.classList.contains('active')) {
             // If already on work, reset it back to main grid
@@ -325,8 +325,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 mobileMenuOverlay.classList.remove('active');
             }
             // Update URL hash
-            if (window.location.hash !== '#' + targetId) {
-                history.pushState(null, null, '#' + targetId);
+            if (updateHistory && window.location.hash !== '#' + targetId) {
+                history.pushState({ type: 'section', target: targetId }, null, '#' + targetId);
             }
             return;
         }
@@ -389,8 +389,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Update URL hash
-        if (window.location.hash !== '#' + targetId) {
-            history.pushState(null, null, '#' + targetId);
+        if (updateHistory && window.location.hash !== '#' + targetId) {
+            history.pushState({ type: 'section', target: targetId }, null, '#' + targetId);
         }
 
         mobileMenuOverlay.classList.remove('active');
@@ -458,6 +458,9 @@ document.addEventListener('DOMContentLoaded', () => {
             portfolioMainView.classList.add('hidden');
             portfolioDetailView.classList.remove('hidden');
 
+            // Push history state for detail view
+            history.pushState({ type: 'detail', category: category }, '', window.location.hash);
+
             // Smooth scroll to top of work container
             document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
         });
@@ -474,6 +477,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Re-animate the main portfolio view elements
         if (typeof initScrollReveal === 'function') {
             initScrollReveal(portfolioMainView);
+        }
+
+        // If the current history state is 'detail', pop it
+        if (history.state && history.state.type === 'detail') {
+            history.back();
         }
 
         document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
@@ -686,6 +694,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                             videoIframe.src = embedUrl;
                             videoModal.classList.add('active');
+
+                            // Push history state for video modal
+                            history.pushState({ type: 'video' }, '', window.location.hash);
                         };
 
                         if (imgWrapper) imgWrapper.addEventListener('click', playHandler);
@@ -709,6 +720,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 videoModal.classList.remove('active');
                 videoModal.classList.remove('modal-vertical');
                 videoIframe.src = '';
+
+                // Pop the video state if manual close was clicked
+                if (history.state && history.state.type === 'video') {
+                    history.back();
+                }
             });
         }
 
@@ -717,6 +733,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 videoModal.classList.remove('active');
                 videoModal.classList.remove('modal-vertical');
                 videoIframe.src = '';
+
+                // Pop the video state if manual close was clicked
+                if (history.state && history.state.type === 'video') {
+                    history.back();
+                }
             }
         });
     }
@@ -788,12 +809,73 @@ document.addEventListener('DOMContentLoaded', () => {
     initProjectThumbnails();
     initScrollReveal();
 
+    // Setup initial history state
+    const initialHash = window.location.hash.substring(1) || 'work';
+    history.replaceState({ type: 'section', target: initialHash }, '', window.location.hash || '#work');
+
     // Handle initial URL hash or load default 'work'
     const hash = window.location.hash.substring(1);
     const validSections = ['home', 'about', 'work'];
     if (hash && validSections.includes(hash)) {
-        switchSection(hash);
+        switchSection(hash, false);
     } else {
-        switchSection('work');
+        switchSection('work', false);
     }
+
+    // --- Popstate History Navigation Listener ---
+    window.addEventListener('popstate', (e) => {
+        const state = e.state;
+        
+        // 1. Close video modal if active and the new state is not a video
+        const isVideoState = state && state.type === 'video';
+        if (!isVideoState && videoModal && videoModal.classList.contains('active')) {
+            videoModal.classList.remove('active');
+            videoModal.classList.remove('modal-vertical');
+            if (videoIframe) videoIframe.src = '';
+        }
+
+        // 2. Handle popped state
+        if (state) {
+            if (state.type === 'video') {
+                // If it is video state, it will usually be active, otherwise just let it be
+            } else if (state.type === 'detail') {
+                // Show category detail view
+                activeDetailCategory = state.category;
+                updateDetailHeader(state.category);
+                
+                let staggerIndex = 0;
+                projectCards.forEach(project => {
+                    const projectCat = project.getAttribute('data-cat');
+                    if (projectCat === state.category) {
+                        project.style.display = 'flex';
+                        project.classList.add('revealed');
+                    } else {
+                        project.style.display = 'none';
+                        project.classList.remove('revealed');
+                    }
+                });
+
+                portfolioMainView.classList.add('hidden');
+                portfolioDetailView.classList.remove('hidden');
+            } else if (state.type === 'section') {
+                // Hide detail view and switch to section
+                activeDetailCategory = null;
+                if (portfolioDetailView) portfolioDetailView.classList.add('hidden');
+                if (portfolioMainView) portfolioMainView.classList.remove('hidden');
+                switchSection(state.target, false);
+            }
+        } else {
+            // Default fallback
+            activeDetailCategory = null;
+            if (portfolioDetailView) portfolioDetailView.classList.add('hidden');
+            if (portfolioMainView) portfolioMainView.classList.remove('hidden');
+            
+            const currentHash = window.location.hash.substring(1);
+            if (currentHash && validSections.includes(currentHash)) {
+                switchSection(currentHash, false);
+            } else {
+                switchSection('work', false);
+            }
+        }
+    });
 });
