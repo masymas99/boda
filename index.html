@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="page_title">عبده عويس | معرض أعمال مونتاج الفيديو</title>
+    <title data-i18n="page_title">عبدالمجيد عويس | معرض أعمال مونتاج الفيديو</title>
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Main Style -->
@@ -22,7 +22,7 @@
         <div class="container header-container">
             <!-- Right: Logo -->
             <div class="logo">
-                <a href="#" class="logo-link" data-i18n="logo_text">عبده عويس</a>
+                <a href="#home" class="logo-link" onclick="switchSection('home'); return false;" data-i18n="logo_text">عبدالمجيد عويس</a>
             </div>
 
             <!-- Center: Navigation Menu -->
@@ -30,9 +30,9 @@
                 <ul>
                     <li><a href="#home" class="nav-item" data-target="home" data-i18n="nav_home">الرئيسية</a></li>
                     <li><a href="#about" class="nav-item" data-target="about" data-i18n="nav_about">نبذة</a></li>
-                    <li><a href="#portfolio" class="nav-item active" data-target="portfolio"
+                    <li><a href="#work" class="nav-item active" data-target="work"
                             data-i18n="nav_portfolio"><span class="dot-indicator"></span>معرض الأعمال</a></li>
-                    <li><a href="#courses" class="nav-item nav-courses-btn" data-target="courses"
+                    <li class="hidden"><a href="#courses" class="nav-item nav-courses-btn" data-target="courses"
                             data-i18n="nav_courses"><i class="fa-solid fa-graduation-cap"></i> الكورسات</a></li>
                 </ul>
             </nav>
@@ -53,13 +53,15 @@
     <div class="mobile-menu-overlay" id="mobileMenuOverlay">
         <div class="mobile-menu-content">
             <button class="close-mobile-menu" id="closeMobileMenu"><i class="fa-solid fa-xmark"></i></button>
-            <div class="mobile-logo">عبده عويس</div>
+            <div class="mobile-logo">
+                <a href="#home" onclick="switchSection('home'); return false;">عبدالمجيد عويس</a>
+            </div>
             <ul class="mobile-nav-list">
                 <li><a href="#home" class="mobile-nav-item" data-target="home" data-i18n="nav_home">الرئيسية</a></li>
                 <li><a href="#about" class="mobile-nav-item" data-target="about" data-i18n="nav_about">نبذة</a></li>
-                <li><a href="#portfolio" class="mobile-nav-item active" data-target="portfolio"
+                <li><a href="#work" class="mobile-nav-item active" data-target="work"
                         data-i18n="nav_portfolio">معرض الأعمال</a></li>
-                <li><a href="#courses" class="mobile-nav-item mobile-courses-btn" data-target="courses"
+                <li class="hidden"><a href="#courses" class="mobile-nav-item mobile-courses-btn" data-target="courses"
                         data-i18n="nav_courses"><i class="fa-solid fa-graduation-cap"></i> الكورسات</a></li>
             </ul>
             <div class="mobile-actions">
@@ -79,7 +81,7 @@
             <div class="container hero-home-container">
                 <div class="hero-home-text">
                     <span class="welcome-badge scroll-reveal reveal-fade-up" data-i18n="hero_welcome">مرحباً بك في موقعي 👋</span>
-                    <h1 class="hero-title scroll-reveal reveal-fade-up delay-100" data-i18n="hero_title_name">أهلاً، أنا <span class="gradient-text">عبده
+                    <h1 class="hero-title scroll-reveal reveal-fade-up delay-100" data-i18n="hero_title_name">أهلاً، أنا <span class="gradient-text">عبدالمجيد
                             عويس</span></h1>
                     <h2 class="hero-subtitle scroll-reveal reveal-fade-up delay-200" data-i18n="hero_subtitle">صناعة فيديوهات عالية التأثير للعلامات التجارية،
                         صناع المحتوى، والشركات</h2>
@@ -88,7 +90,7 @@
                         على الإيقاع السريع، الألوان، الصوت، والكابشن لجعل كل فيديو أكثر جذبًا واحترافية.
                     </p>
                     <div class="hero-home-actions scroll-reveal reveal-fade-up delay-400">
-                        <a href="#portfolio" class="btn btn-primary" onclick="switchSection('portfolio')"
+                        <a href="#work" class="btn btn-primary" onclick="switchSection('work')"
                             data-i18n="hero_portfolio_btn">تصفح الأعمال <i class="fa-solid fa-arrow-left"></i></a>
                         <a href="#about" class="btn btn-outline" onclick="switchSection('about')"
                             data-i18n="hero_about_btn">تعرف عليّ <i class="fa-regular fa-id-card"></i></a>
@@ -113,7 +115,7 @@
                     <div class="avatar-glow-wrapper">
                         <!-- Profile Image Avatar -->
                         <div class="avatar-placeholder">
-                            <img src="assets/abdophoto.jpg" alt="عبده عويس"
+                            <img src="assets/abdophoto.jpg" alt="عبدالمجيد عويس"
                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                             <i class="fa-solid fa-video" style="display: none;"></i>
                         </div>
@@ -135,7 +137,7 @@
 
                             <!-- Main Image Frame -->
                             <div class="about-image-frame">
-                                <img src="assets/abdophoto.jpg" alt="عبده عويس"
+                                <img src="assets/abdophoto.jpg" alt="عبدالمجيد عويس"
                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                                 <i class="fa-solid fa-video" style="display: none;"></i>
                             </div>
@@ -161,10 +163,10 @@
                     <!-- Column 2: Text biography and tags -->
                     <div class="about-text-column">
                         <span class="welcome-badge scroll-reveal reveal-fade-up" data-i18n="about_badge">👋 تعرف عليّ</span>
-                        <h1 class="about-hero-title scroll-reveal reveal-fade-up delay-100"><span class="gradient-text" data-i18n="about_title_name">عبده
+                        <h1 class="about-hero-title scroll-reveal reveal-fade-up delay-100"><span class="gradient-text" data-i18n="about_title_name">عبدالمجيد
                                 عويس</span></h1>
                         <p class="about-hero-description scroll-reveal reveal-fade-up delay-200" data-i18n="about_story_desc_1">
-                            أنا عبده عويس، مونتير فيديو محترف بخبرة واسعة في تحويل المشاهد الخام إلى قصص مرئية جذابة
+                            أنا عبدالمجيد عويس، مونتير فيديو محترف بخبرة واسعة في تحويل المشاهد الخام إلى قصص مرئية جذابة
                             ومؤثرة. أعمل على مساعدة الشركات، صناع المحتوى، والوكالات العقارية في زيادة تفاعل جمهورهم
                             وتحقيق أهدافهم التسويقية من خلال فيديوهات احترافية سريعة الإيقاع وتصاميم صوتية مميزة.
                         </p>
@@ -211,7 +213,7 @@
         </section>
 
         <!-- 3. PORTFOLIO SECTION -->
-        <section id="portfolio" class="content-section active">
+        <section id="work" class="content-section active">
 
             <!-- A. PORTFOLIO MAIN VIEW: Title and Categories (6 Services) -->
             <div id="portfolioMainView" class="portfolio-view-container">
@@ -242,74 +244,57 @@
                             <!-- Card 1: Reels Editing -->
                             <div class="category-card scroll-reveal reveal-fade-up delay-100" data-category="reels">
                                 <div class="card-glow-bg"></div>
-                                <div class="category-icon-wrapper purple-gradient-icon">
-                                    <i class="fa-solid fa-mobile-screen-button"></i>
+                                <div class="category-img-wrapper">
+                                    <img src="assets/category_reels.png" alt="Reels Editing">
+                                    <div class="category-icon-wrapper purple-gradient-icon">
+                                        <i class="fa-solid fa-mobile-screen-button"></i>
+                                    </div>
                                 </div>
-                                <h3 class="category-card-title" data-i18n="cat_reels_title">مونتاج الريلز</h3>
-                                <p class="category-card-desc" data-i18n="cat_reels_desc">فيديوهات قصيرة سريعة وجذابة
-                                    لمنصات إنستغرام، تيك توك، فيسبوك، ويوتيوب شورتس.</p>
-                                <span class="category-count" data-i18n="cat_reels_count">2 فيديوهات</span>
+                                <h3 class="category-card-title" data-i18n="cat_reels_title">الريلزات</h3>
+                                <p class="category-card-desc" data-i18n="cat_reels_desc">فيديوهات قصيرة سريعة وجذابة لمنصات إنستغرام، تيك توك، فيسبوك، ويوتيوب شورتس.</p>
+                                <span class="category-count" data-i18n="cat_reels_count">5 ريلزات</span>
                             </div>
 
                             <!-- Card 2: Real Estate -->
                             <div class="category-card scroll-reveal reveal-fade-up delay-200" data-category="realestate">
                                 <div class="card-glow-bg"></div>
-                                <div class="category-icon-wrapper blue-gradient-icon">
-                                    <i class="fa-solid fa-house-chimney"></i>
+                                <div class="category-img-wrapper">
+                                    <img src="assets/category_realestate.png" alt="Real Estate">
+                                    <div class="category-icon-wrapper blue-gradient-icon">
+                                        <i class="fa-solid fa-house-chimney"></i>
+                                    </div>
                                 </div>
                                 <h3 class="category-card-title" data-i18n="cat_realestate_title">فيديوهات العقارات</h3>
-                                <p class="category-card-desc" data-i18n="cat_realestate_desc">فيديوهات عقارية سينمائية،
-                                    جولات داخلية، بروموهات للعقارات الفاخرة، وإعلانات السوشيال ميديا.</p>
-                                <span class="category-count" data-i18n="cat_realestate_count">2 فيديوهات</span>
+                                <p class="category-card-desc" data-i18n="cat_realestate_desc">فيديوهات عقارية سينمائية، جولات داخلية، بروموهات للعقارات الفاخرة، وإعلانات السوشيال ميديا.</p>
+                                <span class="category-count" data-i18n="cat_realestate_count">11 فيديو</span>
                             </div>
 
                             <!-- Card 3: Promos -->
                             <div class="category-card scroll-reveal reveal-fade-up delay-300" data-category="promos">
                                 <div class="card-glow-bg"></div>
-                                <div class="category-icon-wrapper green-gradient-icon">
-                                    <i class="fa-solid fa-bullhorn"></i>
+                                <div class="category-img-wrapper">
+                                    <img src="assets/category_promos.png" alt="Promo Videos">
+                                    <div class="category-icon-wrapper green-gradient-icon">
+                                        <i class="fa-solid fa-bullhorn"></i>
+                                    </div>
                                 </div>
                                 <h3 class="category-card-title" data-i18n="cat_promos_title">بروموهات ترويجية</h3>
-                                <p class="category-card-desc" data-i18n="cat_promos_desc">فيديوهات ترويجية احترافية
-                                    للعلامات التجارية، المنتجات، الخدمات، والشركات.</p>
-                                <span class="category-count" data-i18n="cat_promos_count">2 فيديوهات</span>
+                                <p class="category-card-desc" data-i18n="cat_promos_desc">فيديوهات ترويجية احترافية للعلامات التجارية، المنتجات، الخدمات، والشركات.</p>
+                                <span class="category-count" data-i18n="cat_promos_count">7 بروموهات</span>
                             </div>
 
                             <!-- Card 4: Ads -->
                             <div class="category-card scroll-reveal reveal-fade-up delay-400" data-category="ads">
                                 <div class="card-glow-bg"></div>
-                                <div class="category-icon-wrapper purple-gradient-icon">
-                                    <i class="fa-solid fa-rectangle-ad"></i>
+                                <div class="category-img-wrapper">
+                                    <img src="assets/category_ads.png" alt="Social Media Ads">
+                                    <div class="category-icon-wrapper purple-gradient-icon">
+                                        <i class="fa-solid fa-rectangle-ad"></i>
+                                    </div>
                                 </div>
                                 <h3 class="category-card-title" data-i18n="cat_ads_title">إعلانات سوشيال ميديا</h3>
-                                <p class="category-card-desc" data-i18n="cat_ads_desc">فيديوهات عالية التأثير مصممة لجذب
-                                    الانتباه وزيادة التفاعل والتحويلات.</p>
-                                <span class="category-count" data-i18n="cat_ads_count">2 فيديوهات</span>
-                            </div>
-
-                            <!-- Card 5: YouTube -->
-                            <div class="category-card scroll-reveal reveal-fade-up delay-500" data-category="youtube">
-                                <div class="card-glow-bg"></div>
-                                <div class="category-icon-wrapper blue-gradient-icon">
-                                    <i class="fa-brands fa-youtube"></i>
-                                </div>
-                                <h3 class="category-card-title" data-i18n="cat_youtube_title">مونتاج اليوتيوب</h3>
-                                <p class="category-card-desc" data-i18n="cat_youtube_desc">مونتاج احترافي للفيديوهات
-                                    الطويلة، مقدمات، كابشنز، ضبط الإيقاع، هندسة الصوت، وتصحيح الألوان.</p>
-                                <span class="category-count" data-i18n="cat_youtube_count">2 فيديوهات</span>
-                            </div>
-
-                            <!-- Card 6: Color & Sound -->
-                            <div class="category-card scroll-reveal reveal-fade-up delay-600" data-category="colorsound">
-                                <div class="card-glow-bg"></div>
-                                <div class="category-icon-wrapper green-gradient-icon">
-                                    <i class="fa-solid fa-sliders"></i>
-                                </div>
-                                <h3 class="category-card-title" data-i18n="cat_colorsound_title">تنسيق الألوان والصوت
-                                </h3>
-                                <p class="category-card-desc" data-i18n="cat_colorsound_desc">تحسين المظهر والصوت
-                                    النهائي لكل فيديو بألوان احترافية، صوت نقي، موسيقى ومؤثرات صوتية مميزة.</p>
-                                <span class="category-count" data-i18n="cat_colorsound_count">2 فيديوهات</span>
+                                <p class="category-card-desc" data-i18n="cat_ads_desc">فيديوهات عالية التأثير مصممة لجذب الانتباه وزيادة التفاعل والتحويلات.</p>
+                                <span class="category-count" data-i18n="cat_ads_count">2 فيديو</span>
                             </div>
                         </div>
                     </div>
@@ -334,253 +319,139 @@
                         </div>
                         <div class="detail-cat-text-info">
                             <h2 class="detail-cat-title" id="detailCatTitle">المونتاج</h2>
-                            <span class="detail-cat-count" id="detailCatCount">20 فيديو</span>
+                            <span class="detail-cat-count" id="detailCatCount">25 فيديو</span>
                         </div>
                     </div>
 
                     <!-- Projects Grid containing actual video portfolio cards -->
                     <div class="projects-section">
                         <div class="projects-grid" id="projectsGrid">
-                            <!-- Project 1 (Reels) -->
-                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="reels">
-                                <div class="project-img-wrapper">
-                                    <div class="project-placeholder-img web-img-1">
-                                        <i class="fa-solid fa-play play-overlay-icon"></i>
-                                    </div>
-                                </div>
-                                <div class="project-info">
-                                    <span class="project-tag" data-i18n="cat_reels_title">مونتاج الريلز</span>
-                                    <h4 class="project-title" data-i18n="proj1_title">ريلز إنستغرام لمدرب لياقة بدنية
-                                    </h4>
-                                    <p class="project-desc" data-i18n="proj1_desc">فيديو ريلز سريع يعتمد على الكابشنز
-                                        الملونة والتأثيرات الصوتية الديناميكية لزيادة نسبة المشاهدة والتفاعل.</p>
-                                    <div class="project-links">
-                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
-                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
-                                    </div>
-                                </div>
+                            <!-- Category 1: Reels (5 projects) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="reels" data-thumbnail="assets/thumb_reels_1.png">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img design-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_reels_title">الريلزات</span><h4 class="project-title" data-i18n="proj_reel_1_title">قطعة 1307 شركة اشبيلية للتطوير العقاري</h4><p class="project-desc" data-i18n="proj_reel_1_desc">فيديو ريلز احترافي يستعرض تفاصيل القطعة 1307 لمشاريع شركة اشبيلية للتطوير العقاري مع كابشنز مميزة ومؤثرات صوتية.</p><div class="project-links"><a href="https://drive.google.com/file/d/1XcTyc0MtdEBP-UOqpY9mSVXXnLV7H_Pz/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
                             </div>
-
-                            <!-- Project 2 (Reels) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="reels" data-thumbnail="assets/thumb_reels_2.png">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img web-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_reels_title">الريلزات</span><h4 class="project-title" data-i18n="proj_reel_2_title">فيديو الروضة والذهبية بمدينة السادات</h4><p class="project-desc" data-i18n="proj_reel_2_desc">ريلز سريع وجذاب لترويج أراضي ومشاريع الروضة والذهبية بمدينة السادات.</p><div class="project-links"><a href="https://drive.google.com/file/d/1CeAdxvjfgjVDZ0SnIEs2_1Esoomrnwlp/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
                             <div class="project-card scroll-reveal reveal-fade-up" data-cat="reels">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img design-img-2"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_reels_title">الريلزات</span><h4 class="project-title" data-i18n="proj_reel_3_title">قطعة 60 شركة اشبيلية للتطوير العقاري</h4><p class="project-desc" data-i18n="proj_reel_3_desc">مونتاج ريلز متميز لشركة اشبيلية للتطوير العقاري يستعرض تفاصيل قطعة الأرض رقم 60.</p><div class="project-links"><a href="https://drive.google.com/file/d/15vFTtRNT6s8IXz8lfxawYuhNb6V6IH8U/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="reels">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img video-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_reels_title">الريلزات</span><h4 class="project-title" data-i18n="proj_reel_4_title">كايرو مول بمدينة السادات</h4><p class="project-desc" data-i18n="proj_reel_4_desc">ريلز تسويقي مبتكر يعرض الخدمات والمحلات التجارية المتاحة في كايرو مول بمدينة السادات.</p><div class="project-links"><a href="https://drive.google.com/file/d/1KqPswNFMYr26oYK9zDu3hG3CYero0Ptm/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="reels">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img web-img-2"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_reels_title">الريلزات</span><h4 class="project-title" data-i18n="proj_reel_5_title">مزايا مول بمدينة السادات</h4><p class="project-desc" data-i18n="proj_reel_5_desc">مونتاج ريلز ديناميكي وتصميم صوتي مميز يعكس روعة مزايا مول بمدينة السادات.</p><div class="project-links"><a href="https://drive.google.com/file/d/181PvG025or-PEm1kUGxCJ1YOcFPgqFby/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <!-- Category 2: Real Estate (11 projects) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img design-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span><h4 class="project-title" data-i18n="proj_re_1_title">اعلان كامل لشركة بوابة الصفوة السعودية</h4><p class="project-desc" data-i18n="proj_re_1_desc">مونتاج إعلاني متكامل لشركة بوابة الصفوة العقارية بالسعودية يعرض مشاريعها الفاخرة بأسلوب سينمائي.</p><div class="project-links"><a href="https://drive.google.com/file/d/1Enue0mOc9yvUbqHQxTuK75VsEhtrzFTf/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img video-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span><h4 class="project-title" data-i18n="proj_re_2_title">فندق راقي بالسعودية بالقرب من الحرم المكي</h4><p class="project-desc" data-i18n="proj_re_2_desc">جولة فيديو سينمائية لفندق راقي بالقرب من الحرم المكي الشريف، مع إبراز الفخامة وجمال التصاميم.</p><div class="project-links"><a href="https://drive.google.com/file/d/1JrVfuU6tp5DWghkfKWoq5CRLKGZ79mn8/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img web-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span><h4 class="project-title" data-i18n="proj_re_3_title">مشروع المالية السعودي وتم عرضه علي وزير المالية السعودي</h4><p class="project-desc" data-i18n="proj_re_3_desc">مونتاج فيديو تعريفي احترافي لمشروع وزارة المالية السعودية، والذي تم عرضه رسميًا على وزير المالية السعودي.</p><div class="project-links"><a href="https://drive.google.com/file/d/1POe4RraVDWGnsQPWqFd4L4i0XKFmn-GK/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate" data-thumbnail="assets/thumb_realestate_1.png">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img web-img-2"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span><h4 class="project-title" data-i18n="proj_re_4_title">فيديو ply لشقة بمدينة العاشر من رمضان</h4><p class="project-desc" data-i18n="proj_re_4_desc">استعراض شقة PLY بمدينة العاشر من رمضان، مع مونتاج سريع وتأثيرات بصرية ممتازة.</p><div class="project-links"><a href="https://www.tiktok.com/@geedoo26" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate" data-thumbnail="assets/thumb_realestate_2.png">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img design-img-2"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span><h4 class="project-title" data-i18n="proj_re_5_title">قطعة ارض بالقريات بالسعودية</h4><p class="project-desc" data-i18n="proj_re_5_desc">فيديو ترويجي لقطعة أرض تجارية واستثمارية مميزة في القريات بالمملكة العربية السعودية.</p><div class="project-links"><a href="https://www.tiktok.com/@geedoo26" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate" data-thumbnail="assets/thumb_realestate_3.png">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img video-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span><h4 class="project-title" data-i18n="proj_re_6_title">مشروع ريفانا ابحر فلل سكنية بالسعودية</h4><p class="project-desc" data-i18n="proj_re_6_desc">مونتاج سينمائي يستعرض مشروع فلل ريفانا أبحر السكنية الفاخرة بمدينة جدة بالسعودية.</p><div class="project-links"><a href="https://www.tiktok.com/@geedoo26" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate" data-thumbnail="assets/thumb_realestate_1.png">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img design-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span><h4 class="project-title" data-i18n="proj_re_7_title">فيلل مساكن الرؤية العقارية بالرياض</h4><p class="project-desc" data-i18n="proj_re_7_desc">جولة مميزة داخل فلل مساكن الرؤية العقارية في الرياض تظهر جمال الديكورات واستغلال المساحات.</p><div class="project-links"><a href="https://www.tiktok.com/@geedoo26" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate" data-thumbnail="assets/thumb_realestate_2.png">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img web-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span><h4 class="project-title" data-i18n="proj_re_8_title">فيلا الباحة بجبل البريدة بالسعودية</h4><p class="project-desc" data-i18n="proj_re_8_desc">استعراض سينمائي خلاب لفيلا فاخرة في الباحة بجبل البريدة، بلقطات طبيعية وانتقالات رائعة.</p><div class="project-links"><a href="https://www.tiktok.com/@geedoo26" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate" data-thumbnail="assets/thumb_realestate_3.png">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img web-img-2"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span><h4 class="project-title" data-i18n="proj_re_9_title">فيلل سكنية لشركة محافظ الرؤي العقارية بالسعودية</h4><p class="project-desc" data-i18n="proj_re_9_desc">مونتاج ترويجي لسلسلة الفلل السكنية الفخمة التابعة لشركة محافظ الرؤي العقارية.</p><div class="project-links"><a href="https://www.tiktok.com/@geedoo26" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate" data-thumbnail="assets/thumb_realestate_1.png">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img design-img-2"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span><h4 class="project-title" data-i18n="proj_re_10_title">بيت في المجاورة 2 بالعاشر من رمضان</h4><p class="project-desc" data-i18n="proj_re_10_desc">جولة تفصيلية داخل عقار سكني متميز بالمجاورة الثانية في مدينة العاشر من رمضان.</p><div class="project-links"><a href="https://www.tiktok.com/@geedoo26" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img video-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span><h4 class="project-title" data-i18n="proj_re_11_title">شقة للبيع بالعاشر من رمضان</h4><p class="project-desc" data-i18n="proj_re_11_desc">إعلان تسويقي لعرض شقة سكنية معروضة للبيع بموقع مميز وتفاصيل كاملة بالعاشر من رمضان.</p><div class="project-links"><a href="https://drive.google.com/file/d/168zzqvakSEctgz3Y_dPacHkUS3ZdhOfg/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <!-- Category 3: Promos (7 projects) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="promos" data-thumbnail="assets/thumb_promos_2.png">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img video-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_promos_title">بروموهات ترويجية</span><h4 class="project-title" data-i18n="proj_promo_1_title">برومو لشركة جيلان الهندسية في السعودية</h4><p class="project-desc" data-i18n="proj_promo_1_desc">برومو حماسي لشركة جيلان الهندسية بالسعودية يستعرض أعمالها الإنشائية وتجهيزاتها الكبرى.</p><div class="project-links"><a href="https://drive.google.com/file/d/1bSS9QYyk_B0obWsoKjU9BmPJV92quUIL/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="promos" data-thumbnail="assets/thumb_promos_3.png">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img design-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_promos_title">بروموهات ترويجية</span><h4 class="project-title" data-i18n="proj_promo_2_title">برومو مشاريع شركة اشبيلية للتطوير العقاري بمدينة السادات</h4><p class="project-desc" data-i18n="proj_promo_2_desc">برومو تسويقي متكامل لمشاريع شركة اشبيلية للتطوير العقاري في مدينة السادات لإبراز تطور الإنشاءات.</p><div class="project-links"><a href="https://drive.google.com/file/d/1x0CR6TeIhUsvXHSQyj4GVVN61ISJ7AuA/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="promos">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img web-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_promos_title">بروموهات ترويجية</span><h4 class="project-title" data-i18n="proj_promo_3_title">برومو مشاريع شركة قمم اعمار بجمهورية مصر العربية</h4><p class="project-desc" data-i18n="proj_promo_3_desc">برومو احترافي يعرض المشاريع السكنية والإنشائية لشركة قمم إعمار في مصر.</p><div class="project-links"><a href="https://drive.google.com/file/d/1xwwwk7NksI48qgtc39zAsTi-HSmMZ_IC/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="promos" data-thumbnail="assets/thumb_promos_1.png">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img web-img-2"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_promos_title">بروموهات ترويجية</span><h4 class="project-title" data-i18n="proj_promo_4_title">برومو فندق العزيزية بالسعودية</h4><p class="project-desc" data-i18n="proj_promo_4_desc">برومو تعريفي لفندق العزيزية بالسعودية يبرز الخدمات فندقية الراقية والغرف المتميزة.</p><div class="project-links"><a href="https://www.tiktok.com/@geedoo26" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="promos">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img design-img-2"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_promos_title">بروموهات ترويجية</span><h4 class="project-title" data-i18n="proj_promo_5_title">برومو شركة معمار بالعاشر من رمضان</h4><p class="project-desc" data-i18n="proj_promo_5_desc">برومو تسويقي لشركة معمار للمقاولات والديكور في العاشر من رمضان يبرز تشطيباتها الفخمة.</p><div class="project-links"><a href="https://drive.google.com/file/d/1_fdJ0tllDXXhLKSw9vhAScQ91g98NwiD/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="promos">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img video-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_promos_title">بروموهات ترويجية</span><h4 class="project-title" data-i18n="proj_promo_6_title">بيت بالحي 30</h4><p class="project-desc" data-i18n="proj_promo_6_desc">برومو تسويقي يعرض تفاصيل وجماليات بيت سكني بالحي الثلاثين بأسلوب مونتاج سينمائي مميز.</p><div class="project-links"><a href="https://drive.google.com/file/d/1ahGV97ohFpnGmqIE0nwWHJA3xcd3jgeN/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="promos">
+                                <div class="project-img-wrapper"><div class="project-placeholder-img design-img-1"><i class="fa-solid fa-play play-overlay-icon"></i></div></div>
+                                <div class="project-info"><span class="project-tag" data-i18n="cat_promos_title">بروموهات ترويجية</span><h4 class="project-title" data-i18n="proj_promo_7_title">برومو كامل لمحلات بالعاشر من رمضان</h4><p class="project-desc" data-i18n="proj_promo_7_desc">برومو إعلاني متكامل لعرض المحلات التجارية والمساحات الاستثمارية المتاحة بالعاشر من رمضان.</p><div class="project-links"><a href="https://drive.google.com/file/d/1IsYELDDOcrB-vbueSBIuVbUByW96vBea/view?usp=drive_link" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a></div></div>
+                            </div>
+                            <!-- Category 4: Social Media Ads (2 projects) -->
+                            <!-- Project 24 (Ad 1) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="ads" data-thumbnail="assets/thumb_ads_1.png">
                                 <div class="project-img-wrapper">
                                     <div class="project-placeholder-img design-img-2">
                                         <i class="fa-solid fa-play play-overlay-icon"></i>
                                     </div>
                                 </div>
                                 <div class="project-info">
-                                    <span class="project-tag" data-i18n="cat_reels_title">مونتاج الريلز</span>
-                                    <h4 class="project-title" data-i18n="proj7_title">ريلز بودكاست تقني لصانع محتوى</h4>
-                                    <p class="project-desc" data-i18n="proj7_desc">تعديل فيديو بودكاست قصير مع إدخال
-                                        مقاطع بي رول (B-Roll) مناسبة وتكبير بؤرة الكاميرا لمواكبة حديث المتكلم.</p>
+                                    <span class="project-tag" data-i18n="cat_ads_title">إعلانات سوشيال ميديا</span>
+                                    <h4 class="project-title" data-i18n="proj_ad_1_title">اعلان لافتتاح مطعم فحمه</h4>
+                                    <p class="project-desc" data-i18n="proj_ad_1_desc">إعلان سوشيال ميديا حماسي وجذاب لافتتاح مطعم فحمة، يعتمد على الإيقاع السريع والتلوين الشهي للوجبات.</p>
                                     <div class="project-links">
-                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
-                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
+                                        <a href="https://web.facebook.com/reel/4428839557437492?_rdc=1&_rdr" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Project 3 (Real Estate) -->
-                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate">
-                                <div class="project-img-wrapper">
-                                    <div class="project-placeholder-img design-img-1">
-                                        <i class="fa-solid fa-play play-overlay-icon"></i>
-                                    </div>
-                                </div>
-                                <div class="project-info">
-                                    <span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span>
-                                    <h4 class="project-title" data-i18n="proj2_title">عرض سينمائي لفيلا فاخرة بالتجمع
-                                        الخامس</h4>
-                                    <p class="project-desc" data-i18n="proj2_desc">مونتاج جولة عقارية سينمائية مع تصحيح
-                                        ألوان دافئ وانتقالات كاميرا سلسة تعكس فخامة وتفاصيل الفيلا.</p>
-                                    <div class="project-links">
-                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
-                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Project 4 (Real Estate) -->
-                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="realestate">
-                                <div class="project-img-wrapper">
-                                    <div class="project-placeholder-img web-img-2">
-                                        <i class="fa-solid fa-play play-overlay-icon"></i>
-                                    </div>
-                                </div>
-                                <div class="project-info">
-                                    <span class="project-tag" data-i18n="cat_realestate_title">فيديوهات العقارات</span>
-                                    <h4 class="project-title" data-i18n="proj8_title">جولة داخلية لشقة مودرن بمدينتي
-                                    </h4>
-                                    <p class="project-desc" data-i18n="proj8_desc">مونتاج فيديو جولة عقارية سريع ومناسب
-                                        لإنستغرام، يبرز جمال الإضاءة الطبيعية وتفاصيل الديكور الحديث للشقة.</p>
-                                    <div class="project-links">
-                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
-                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Project 5 (Promos) -->
-                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="promos">
+                            <!-- Project 25 (Ad 2) -->
+                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="ads">
                                 <div class="project-img-wrapper">
                                     <div class="project-placeholder-img video-img-1">
                                         <i class="fa-solid fa-play play-overlay-icon"></i>
                                     </div>
                                 </div>
                                 <div class="project-info">
-                                    <span class="project-tag" data-i18n="cat_promos_title">بروموهات ترويجية</span>
-                                    <h4 class="project-title" data-i18n="proj3_title">فيديو إطلاق تطبيق توصيل جديد</h4>
-                                    <p class="project-desc" data-i18n="proj3_desc">برومو حماسي يعرض واجهة التطبيق وطريقة
-                                        الاستخدام مع إضافة تأثيرات بصرية متقدمة ومؤثرات صوتية ملائمة.</p>
-                                    <div class="project-links">
-                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
-                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Project 6 (Promos) -->
-                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="promos">
-                                <div class="project-img-wrapper">
-                                    <div class="project-placeholder-img design-img-2">
-                                        <i class="fa-solid fa-play play-overlay-icon"></i>
-                                    </div>
-                                </div>
-                                <div class="project-info">
-                                    <span class="project-tag" data-i18n="cat_promos_title">بروموهات ترويجية</span>
-                                    <h4 class="project-title" data-i18n="proj9_title">برومو تعريفي لكوفي شوب راقي</h4>
-                                    <p class="project-desc" data-i18n="proj9_desc">مونتاج فيديو تعريفي يعتمد على لقطات
-                                        بطيئة (Slow motion) لتحضير القهوة، لإبراز الأجواء الهادئة والراقية للمكان.</p>
-                                    <div class="project-links">
-                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
-                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Project 7 (Ads) -->
-                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="ads">
-                                <div class="project-img-wrapper">
-                                    <div class="project-placeholder-img web-img-2">
-                                        <i class="fa-solid fa-play play-overlay-icon"></i>
-                                    </div>
-                                </div>
-                                <div class="project-info">
                                     <span class="project-tag" data-i18n="cat_ads_title">إعلانات سوشيال ميديا</span>
-                                    <h4 class="project-title" data-i18n="proj4_title">إعلان فيسبوك لبراند عطور عالمي
-                                    </h4>
-                                    <p class="project-desc" data-i18n="proj4_desc">مونتاج إعلاني جذاب يعتمد على اللقطات
-                                        القريبة الفاخرة، التلوين السينمائي المميز، والموسيقى الهادئة المترابطة مع
-                                        الإيقاع.</p>
+                                    <h4 class="project-title" data-i18n="proj_ad_2_title">برومو افتتاح مطعم مشويات</h4>
+                                    <p class="project-desc" data-i18n="proj_ad_2_desc">برومو إعلاني مميز لافتتاح مطعم مشويات جديد يعرض الأطباق الرئيسية وأجواء الافتتاح المبهجة.</p>
                                     <div class="project-links">
-                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
-                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Project 8 (Ads) -->
-                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="ads">
-                                <div class="project-img-wrapper">
-                                    <div class="project-placeholder-img design-img-1">
-                                        <i class="fa-solid fa-play play-overlay-icon"></i>
-                                    </div>
-                                </div>
-                                <div class="project-info">
-                                    <span class="project-tag" data-i18n="cat_ads_title">إعلانات سوشيال ميديا</span>
-                                    <h4 class="project-title" data-i18n="proj10_title">إعلان ترويجي لمتجر ملابس شبابي
-                                    </h4>
-                                    <p class="project-desc" data-i18n="proj10_desc">مونتاج فيديو تسويقي مليء بالحركات
-                                        السريعة والتأثيرات المبتكرة لعرض تشكيلة الملابس الصيفية الجديدة وزيادة المبيعات.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
-                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Project 9 (YouTube) -->
-                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="youtube">
-                                <div class="project-img-wrapper">
-                                    <div class="project-placeholder-img design-img-2">
-                                        <i class="fa-solid fa-play play-overlay-icon"></i>
-                                    </div>
-                                </div>
-                                <div class="project-info">
-                                    <span class="project-tag" data-i18n="cat_youtube_title">مونتاج اليوتيوب</span>
-                                    <h4 class="project-title" data-i18n="proj5_title">فلوغ سفر سياحي في ماليزيا (15
-                                        دقيقة)</h4>
-                                    <p class="project-desc" data-i18n="proj5_desc">ترتيب وتنظيم المشاهد الطويلة، ضبط
-                                        الإيقاع، إزالة الفراغات، إضافة مؤثرات صوتية وتلوين يبعث الحياة في مشاهد الطبيعة
-                                        الساحرة.</p>
-                                    <div class="project-links">
-                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
-                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Project 10 (YouTube) -->
-                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="youtube">
-                                <div class="project-img-wrapper">
-                                    <div class="project-placeholder-img video-img-1">
-                                        <i class="fa-solid fa-play play-overlay-icon"></i>
-                                    </div>
-                                </div>
-                                <div class="project-info">
-                                    <span class="project-tag" data-i18n="cat_youtube_title">مونتاج اليوتيوب</span>
-                                    <h4 class="project-title" data-i18n="proj11_title">فيديو تعليمي لتبسيط هندسة
-                                        البرمجيات</h4>
-                                    <p class="project-desc" data-i18n="proj11_desc">مونتاج فيديو شرح طويل مع تقطيع مميز
-                                        لحذف التأتأة، وإدراج صور تعبيرية ونصوص توضيحية لزيادة تركيز الطالب.</p>
-                                    <div class="project-links">
-                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
-                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Project 11 (Color & Sound) -->
-                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="colorsound">
-                                <div class="project-img-wrapper">
-                                    <div class="project-placeholder-img web-img-1">
-                                        <i class="fa-solid fa-play play-overlay-icon"></i>
-                                    </div>
-                                </div>
-                                <div class="project-info">
-                                    <span class="project-tag" data-i18n="cat_colorsound_title">تنسيق الألوان
-                                        والصوت</span>
-                                    <h4 class="project-title" data-i18n="proj6_title">تصحيح ألوان وهندسة صوتية لفيلم
-                                        قصير</h4>
-                                    <p class="project-desc" data-i18n="proj6_desc">معالجة المشاهد المصورة بكاميرات
-                                        متعددة لتوحيد الألوان، وتوزيع الصوت مع فلاتر لتنقية الكلام والمؤثرات المحيطة.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
-                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Project 12 (Color & Sound) -->
-                            <div class="project-card scroll-reveal reveal-fade-up" data-cat="colorsound">
-                                <div class="project-img-wrapper">
-                                    <div class="project-placeholder-img design-img-1">
-                                        <i class="fa-solid fa-play play-overlay-icon"></i>
-                                    </div>
-                                </div>
-                                <div class="project-info">
-                                    <span class="project-tag" data-i18n="cat_colorsound_title">تنسيق الألوان
-                                        والصوت</span>
-                                    <h4 class="project-title" data-i18n="proj12_title">تعديل الصوت والترددات لمشهد أكشن
-                                    </h4>
-                                    <p class="project-desc" data-i18n="proj12_desc">هندسة وتصميم المؤثرات الصوتية
-                                        (Foley) لمشهد قتال أكشن، وضبط توازن الأصوات الخلفية مع صوت الضربات والانفجارات.
-                                    </p>
-                                    <div class="project-links">
-                                        <a href="#" class="project-link-btn"><i class="fa-solid fa-play"></i> <span
-                                                data-i18n="proj_btn_watch">شاهد العمل</span></a>
+                                        <a href="https://drive.google.com/file/d/1nAwEvnFPUr_7kdebqbl-BDPLK2e99B62/view?usp=drivesdk" target="_blank" class="project-link-btn"><i class="fa-solid fa-play"></i> <span data-i18n="proj_btn_watch">شاهد العمل</span></a>
                                     </div>
                                 </div>
                             </div>
@@ -591,7 +462,7 @@
         </section>
 
         <!-- 4. COURSES SECTION -->
-        <section id="courses" class="content-section">
+        <section id="courses" class="content-section hidden">
             <div class="container section-container">
                 <div class="section-header">
                     <span class="section-badge scroll-reveal reveal-fade-up" data-i18n="course_badge">🎓 منصة الكورسات</span>
@@ -692,7 +563,7 @@
     <!-- Floating Action Buttons -->
     <div class="floating-actions">
         <!-- Floating Course Button -->
-        <a href="#courses" class="floating-btn btn-floating-courses" onclick="switchSection('courses')"
+        <a href="#courses" class="floating-btn btn-floating-courses hidden" onclick="switchSection('courses')"
             title="الكورسات">
             <i class="fa-solid fa-graduation-cap"></i>
         </a>
@@ -734,10 +605,20 @@
         </div>
     </div>
 
+    <!-- Video Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-content">
+            <button class="close-video-modal" id="closeVideoModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="video-container">
+                <iframe id="videoIframe" src="" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="main-footer scroll-reveal reveal-fade-up">
         <div class="container text-center">
-            <p class="footer-copyright" data-i18n="footer_text">&copy; 2026 عبده عويس. جميع الحقوق محفوظة.</p>
+            <p class="footer-copyright" data-i18n="footer_text">&copy; 2026 عبدالمجيد عويس. جميع الحقوق محفوظة.</p>
             <div class="footer-socials">
                 <a href="https://wa.me/201505627204" target="_blank" title="WhatsApp"><i
                         class="fa-brands fa-whatsapp"></i></a>

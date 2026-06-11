@@ -2,15 +2,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Translation Database ---
     const translations = {
         ar: {
-            page_title: "عبده عويس | معرض أعمال مونتاج الفيديو",
-            logo_text: "عبده عويس",
+            page_title: "عبدالمجيد عويس | معرض أعمال مونتاج الفيديو",
+            logo_text: "عبدالمجيد عويس",
             nav_home: "الرئيسية",
             nav_about: "نبذة",
             nav_portfolio: "معرض الأعمال",
             nav_courses: "الكورسات",
             whatsapp_btn: "تواصل واتساب",
             hero_welcome: "مرحباً بك في موقعي 👋",
-            hero_title_name: "أهلاً، أنا <span class=\"gradient-text\">عبده عويس</span>",
+            hero_title_name: "أهلاً، أنا <span class=\"gradient-text\">عبدالمجيد عويس</span>",
             hero_subtitle: "صناعة فيديوهات عالية التأثير للعلامات التجارية، صناع المحتوى، والشركات",
             hero_desc: "مونتير فيديو محترف بخبرة في الريلز، مونتاج العقارات، البروموهات، والإعلانات القصيرة، مع تركيز على الإيقاع السريع، الألوان، الصوت، والكابشن لجعل كل فيديو أكثر جذبًا واحترافية.",
             hero_portfolio_btn: "تصفح الأعمال",
@@ -23,10 +23,10 @@ document.addEventListener('DOMContentLoaded', () => {
             stat_experience_lbl: "سنوات خبرة",
             about_badge: "👋 تعرف عليّ",
             about_title: "نبذة <span class=\"gradient-text\">شخصية</span>",
-            about_title_name: "عبده عويس",
+            about_title_name: "عبدالمجيد عويس",
             about_subtitle: "تعرف على مسيرتي المهنية وشغفي في صناعة وتعديل الفيديوهات.",
             about_story_title: "قصتي وشغفي",
-            about_story_desc_1: "أنا عبده عويس، مونتير فيديو محترف بخبرة واسعة في تحويل المشاهد الخام إلى قصص مرئية جذابة ومؤثرة. أعمل على مساعدة الشركات، صناع المحتوى، والوكالات العقارية في زيادة تفاعل جمهورهم وتحقيق أهدافهم التسويقية من خلال فيديوهات احترافية سريعة الإيقاع وتصاميم صوتية مميزة.",
+            about_story_desc_1: "أنا عبدالمجيد عويس، مونتير فيديو محترف بخبرة واسعة في تحويل المشاهد الخام إلى قصص مرئية جذابة ومؤثرة. أعمل على مساعدة الشركات، صناع المحتوى، والوكالات العقارية في زيادة تفاعل جمهورهم وتحقيق أهدافهم التسويقية من خلال فيديوهات احترافية سريعة الإيقاع وتصاميم صوتية مميزة.",
             about_story_desc_2: "أركز دائمًا على ضبط الإيقاع، تناسق الألوان، هندسة الصوت النقية، وإضافة الكابشنز الاحترافية لضمان أن كل فيديو يحوز على اهتمام المشاهد من الثانية الأولى حتى الأخيرة.",
             badge_exp_lbl: "خبرة مونتاج",
             badge_sat_lbl: "رضا العملاء",
@@ -44,49 +44,75 @@ document.addEventListener('DOMContentLoaded', () => {
             portfolio_desc: "شاهد أحدث أعمالي في مختلف مجالات المونتاج",
             categories_title: "اختر مجال العمل",
             categories_subtitle: "اضغط على أي كرت لمشاهدة الأعمال",
-            cat_reels_title: "مونتاج الريلز",
+            cat_reels_title: "الريلزات",
             cat_reels_desc: "فيديوهات قصيرة سريعة وجذابة لمنصات إنستغرام، تيك توك، فيسبوك، ويوتيوب شورتس.",
-            cat_reels_count: "2 فيديوهات",
+            cat_reels_count: "5 ريلزات",
             cat_realestate_title: "فيديوهات العقارات",
             cat_realestate_desc: "فيديوهات عقارية سينمائية، جولات داخلية، بروموهات للعقارات الفاخرة، وإعلانات السوشيال ميديا.",
-            cat_realestate_count: "2 فيديوهات",
+            cat_realestate_count: "11 فيديو",
             cat_promos_title: "بروموهات ترويجية",
             cat_promos_desc: "فيديوهات ترويجية احترافية للعلامات التجارية، المنتجات، الخدمات، والشركات.",
-            cat_promos_count: "2 فيديوهات",
+            cat_promos_count: "7 بروموهات",
             cat_ads_title: "إعلانات سوشيال ميديا",
             cat_ads_desc: "فيديوهات عالية التأثير مصممة لجذب الانتباه وزيادة التفاعل والتحويلات.",
-            cat_ads_count: "2 فيديوهات",
-            cat_youtube_title: "مونتاج اليوتيوب",
-            cat_youtube_desc: "مونتاج احترافي للفيديوهات الطويلة، مقدمات، كابشنز، ضبط الإيقاع، هندسة الصوت، وتصحيح الألوان.",
-            cat_youtube_count: "2 فيديوهات",
-            cat_colorsound_title: "تنسيق الألوان والصوت",
-            cat_colorsound_desc: "تحسين المظهر والصوت النهائي لكل فيديو بألوان احترافية، صوت نقي، موسيقى ومؤثرات صوتية مميزة.",
-            cat_colorsound_count: "2 فيديوهات",
+            cat_ads_count: "2 فيديو",
             back_btn: "رجوع",
-            proj1_title: "ريلز إنستغرام لمدرب لياقة بدنية",
-            proj1_desc: "فيديو ريلز سريع يعتمد على الكابشنز الملونة والتأثيرات الصوتية الديناميكية لزيادة نسبة المشاهدة والتفاعل.",
-            proj2_title: "عرض سينمائي لفيلا فاخرة بالتجمع الخامس",
-            proj2_desc: "مونتاج جولة عقارية سينمائية مع تصحيح ألوان دافئ وانتقالات كاميرا سلسة تعكس فخامة وتفاصيل الفيلا.",
-            proj3_title: "فيديو إطلاق تطبيق توصيل جديد",
-            proj3_desc: "برومو حماسي يعرض واجهة التطبيق وطريقة الاستخدام مع إضافة تأثيرات بصرية متقدمة ومؤثرات صوتية ملائمة.",
-            proj4_title: "إعلان فيسبوك لبراند عطور عالمي",
-            proj4_desc: "مونتاج إعلاني جذاب يعتمد على اللقطات القريبة الفاخرة، التلوين السينمائي المميز، والموسيقى الهادئة المترابطة مع الإيقاع.",
-            proj5_title: "فلوغ سفر سياحي في ماليزيا (15 دقيقة)",
-            proj5_desc: "ترتيب وتنظيم المشاهد الطويلة، ضبط الإيقاع، إزالة الفراغات، إضافة مؤثرات صوتية وتلوين يبعث الحياة في مشاهد الطبيعة الساحرة.",
-            proj6_title: "تصحيح ألوان وهندسة صوتية لفيلم قصير",
-            proj6_desc: "معالجة المشاهد المصورة بكاميرات متعددة لتوحيد الألوان، وتوزيع الصوت مع فلاتر لتنقية الكلام والمؤثرات المحيطة.",
-            proj7_title: "ريلز بودكاست تقني لصانع محتوى",
-            proj7_desc: "تعديل فيديو بودكاست قصير مع إدخال مقاطع بي رول (B-Roll) مناسبة وتكبير بؤرة الكاميرا لمواكبة حديث المتكلم.",
-            proj8_title: "جولة داخلية لشقة مودرن بمدينتي",
-            proj8_desc: "مونتاج فيديو جولة عقارية سريع ومناسب لإنستغرام، يبرز جمال الإضاءة الطبيعية وتفاصيل الديكور الحديث للشقة.",
-            proj9_title: "برومو تعريفي لكوفي شوب راقي",
-            proj9_desc: "مونتاج فيديو تعريفي يعتمد على لقطات بطيئة (Slow motion) لتحضير القهوة، لإبراز الأجواء الهادئة والراقية للمكان.",
-            proj10_title: "إعلان ترويجي لمتجر ملابس شبابي",
-            proj10_desc: "مونتاج فيديو تسويقي مليء بالحركات السريعة والتأثيرات المبتكرة لعرض تشكيلة الملابس الصيفية الجديدة وزيادة المبيعات.",
-            proj11_title: "فيديو تعليمي لتبسيط هندسة البرمجيات",
-            proj11_desc: "مونتاج فيديو شرح طويل مع تقطيع مميز لحذف التأتأة، وإدراج صور تعبيرية ونصوص توضيحية لزيادة تركيز الطالب.",
-            proj12_title: "تعديل الصوت والترددات لمشهد أكشن",
-            proj12_desc: "هندسة وتصميم المؤثرات الصوتية (Foley) لمشهد قتال أكشن، وضبط توازن الأصوات الخلفية مع صوت الضربات والانفجارات.",
+            
+            // Project Titles & Descs (Arabic)
+            proj_reel_1_title: "قطعة 1307 شركة اشبيلية للتطوير العقاري",
+            proj_reel_1_desc: "فيديو ريلز احترافي يستعرض تفاصيل القطعة 1307 لمشاريع شركة اشبيلية للتطوير العقاري مع كابشنز مميزة ومؤثرات صوتية.",
+            proj_reel_2_title: "فيديو الروضة والذهبية بمدينة السادات",
+            proj_reel_2_desc: "ريلز سريع وجذاب لترويج أراضي ومشاريع الروضة والذهبية بمدينة السادات.",
+            proj_reel_3_title: "قطعة 60 شركة اشبيلية للتطوير العقاري",
+            proj_reel_3_desc: "مونتاج ريلز متميز لشركة اشبيلية للتطوير العقاري يستعرض تفاصيل قطعة الأرض رقم 60.",
+            proj_reel_4_title: "كايرو مول بمدينة السادات",
+            proj_reel_4_desc: "ريلز تسويقي مبتكر يعرض الخدمات والمحلات التجارية المتاحة في كايرو مول بمدينة السادات.",
+            proj_reel_5_title: "مزايا مول بمدينة السادات",
+            proj_reel_5_desc: "مونتاج ريلز ديناميكي وتصميم صوتي مميز يعكس روعة مزايا مول بمدينة السادات.",
+
+            proj_re_1_title: "اعلان كامل لشركة بوابة الصفوة السعودية",
+            proj_re_1_desc: "مونتاج إعلاني متكامل لشركة بوابة الصفوة العقارية بالسعودية يعرض مشاريعها الفاخرة بأسلوب سينمائي.",
+            proj_re_2_title: "فندق راقي بالسعودية بالقرب من الحرم المكي",
+            proj_re_2_desc: "جولة فيديو سينمائية لفندق راقي بالقرب من الحرم المكي الشريف، مع إبراز الفخامة وجمال التصاميم.",
+            proj_re_3_title: "مشروع المالية السعودي وتم عرضه علي وزير المالية السعودي",
+            proj_re_3_desc: "مونتاج فيديو تعريفي احترافي لمشروع وزارة المالية السعودية، والذي تم عرضه رسميًا على وزير المالية السعودي.",
+            proj_re_4_title: "فيديو ply لشقة بمدينة العاشر من رمضان",
+            proj_re_4_desc: "استعراض شقة PLY بمدينة العاشر من رمضان، مع مونتاج سريع وتأثيرات بصرية ممتازة.",
+            proj_re_5_title: "قطعة ارض بالقريات بالسعودية",
+            proj_re_5_desc: "فيديو ترويجي لقطعة أرض تجارية واستثمارية مميزة في القريات بالمملكة العربية السعودية.",
+            proj_re_6_title: "مشروع ريفانا ابحر فلل سكنية بالسعودية",
+            proj_re_6_desc: "مونتاج سينمائي يستعرض مشروع فلل ريفانا أبحر السكنية الفاخرة بمدينة جدة بالسعودية.",
+            proj_re_7_title: "فيلل مساكن الرؤية العقارية بالرياض",
+            proj_re_7_desc: "جولة مميزة داخل فلل مساكن الرؤية العقارية في الرياض تظهر جمال الديكورات واستغلال المساحات.",
+            proj_re_8_title: "فيلا الباحة بجبل البريدة بالسعودية",
+            proj_re_8_desc: "استعراض سينمائي خلاب لفيلا فاخرة في الباحة بجبل البريدة، بلقطات طبيعية وانتقالات رائعة.",
+            proj_re_9_title: "فيلل سكنية لشركة محافظ الرؤي العقارية بالسعودية",
+            proj_re_9_desc: "مونتاج ترويجي لسلسلة الفلل السكنية الفخمة التابعة لشركة محافظ الرؤي العقارية.",
+            proj_re_10_title: "بيت في المجاورة 2 بالعاشر من رمضان",
+            proj_re_10_desc: "جولة تفصيلية داخل عقار سكني متميز بالمجاورة الثانية في مدينة العاشر من رمضان.",
+            proj_re_11_title: "شقة للبيع بالعاشر من رمضان",
+            proj_re_11_desc: "إعلان تسويقي لعرض شقة سكنية معروضة للبيع بموقع مميز وتفاصيل كاملة بالعاشر من رمضان.",
+
+            proj_promo_1_title: "برومو لشركة جيلان الهندسية في السعودية",
+            proj_promo_1_desc: "برومو حماسي لشركة جيلان الهندسية بالسعودية يستعرض أعمالها الإنشائية وتجهيزاتها الكبرى.",
+            proj_promo_2_title: "برومو مشاريع شركة اشبيلية للتطوير العقاري بمدينة السادات",
+            proj_promo_2_desc: "برومو تسويقي متكامل لمشاريع شركة اشبيلية للتطوير العقاري في مدينة السادات لإبراز تطور الإنشاءات.",
+            proj_promo_3_title: "برومو مشاريع شركة قمم اعمار بجمهورية مصر العربية",
+            proj_promo_3_desc: "برومو احترافي يعرض المشاريع السكنية والإنشائية لشركة قمم إعمار في مصر.",
+            proj_promo_4_title: "برومو فندق العزيزية بالسعودية",
+            proj_promo_4_desc: "برومو تعريفي لفندق العزيزية بالسعودية يبرز الخدمات الفندقية الراقية والغرف المتميزة.",
+            proj_promo_5_title: "برومو شركة معمار بالعاشر من رمضان",
+            proj_promo_5_desc: "برومو تسويقي لشركة معمار للمقاولات والديكور في العاشر من رمضان يبرز تشطيباتها الفخمة.",
+            proj_promo_6_title: "بيت بالحي 30",
+            proj_promo_6_desc: "برومو تسويقي يعرض تفاصيل وجماليات بيت سكني بالحي الثلاثين بأسلوب مونتاج سينمائي مميز.",
+            proj_promo_7_title: "برومو كامل لمحلات بالعاشر من رمضان",
+            proj_promo_7_desc: "برومو إعلاني متكامل لعرض المحلات التجارية والمساحات الاستثمارية المتاحة بالعاشر من رمضان.",
+
+            proj_ad_1_title: "اعلان لافتتاح مطعم فحمه",
+            proj_ad_1_desc: "إعلان سوشيال ميديا حماسي وجذاب لافتتاح مطعم فحمة، يعتمد على الإيقاع السريع والتلوين الشهي للوجبات.",
+            proj_ad_2_title: "برومو افتتاح مطعم مشويات",
+            proj_ad_2_desc: "برومو إعلاني مميز لافتتاح مطعم مشويات جديد يعرض الأطباق الرئيسية وأجواء الافتتاح المبهجة.",
+
             proj_btn_watch: "شاهد العمل",
             course_badge: "🎓 منصة الكورسات",
             course_title: "دوراتي التعليمية",
@@ -107,18 +133,18 @@ document.addEventListener('DOMContentLoaded', () => {
             contact_label_message: "الرسالة",
             contact_placeholder_message: "اكتب تفاصيل رسالتك هنا...",
             contact_submit_btn: "إرسال الرسالة",
-            footer_text: "© 2026 عبده عويس. جميع الحقوق محفوظة."
+            footer_text: "© 2026 عبدالمجيد عويس. جميع الحقوق محفوظة."
         },
         en: {
-            page_title: "Abdo Oweis | Video Editing Portfolio",
-            logo_text: "Abdo Oweis",
+            page_title: "Abdo Owais | Video Editing Portfolio",
+            logo_text: "Abdo Owais",
             nav_home: "Home",
             nav_about: "About",
             nav_portfolio: "Portfolio",
             nav_courses: "Courses",
             whatsapp_btn: "WhatsApp",
             hero_welcome: "Welcome to my website 👋",
-            hero_title_name: "Hi, I am <span class=\"gradient-text\">Abdo Oweis</span>",
+            hero_title_name: "Hi, I am <span class=\"gradient-text\">Abdo Owais</span>",
             hero_subtitle: "Creating High-Impact Videos for Brands, Creators & Businesses",
             hero_desc: "Professional video editor with experience in reels, real estate editing, promos, and short ads, focusing on fast pacing, color grading, sound design, and captions to make every video more engaging and professional.",
             hero_portfolio_btn: "Browse Works",
@@ -131,10 +157,10 @@ document.addEventListener('DOMContentLoaded', () => {
             stat_experience_lbl: "Years of Exp",
             about_badge: "👋 Meet Me",
             about_title: "About <span class=\"gradient-text\">Me</span>",
-            about_title_name: "Abdo Oweis",
+            about_title_name: "Abdo Owais",
             about_subtitle: "Learn about my professional career and passion for video production and editing.",
             about_story_title: "My Story & Passion",
-            about_story_desc_1: "I'm Abdo Oweis, a professional video editor with extensive experience in transforming raw footage into engaging and impactful visual stories. I help businesses, creators, and real estate agencies boost audience engagement and reach their marketing goals through high-paced editing and premium sound design.",
+            about_story_desc_1: "I'm Abdo Owais, a professional video editor with extensive experience in transforming raw footage into engaging and impactful visual stories. I help businesses, creators, and real estate agencies boost audience engagement and reach their marketing goals through high-paced editing and premium sound design.",
             about_story_desc_2: "I always focus on pacing, color grading, clean sound design, and adding professional captions to ensure every video grabs the viewer's attention from the first second to the last.",
             badge_exp_lbl: "Editing Experience",
             badge_sat_lbl: "Client Satisfaction",
@@ -154,47 +180,73 @@ document.addEventListener('DOMContentLoaded', () => {
             categories_subtitle: "Click on any card to view works",
             cat_reels_title: "Reels Editing",
             cat_reels_desc: "Fast-paced, engaging short-form videos for Instagram, TikTok, Facebook, and YouTube Shorts.",
-            cat_reels_count: "2 Videos",
-            cat_realestate_title: "Real Estate Video",
+            cat_reels_count: "5 Reels",
+            cat_realestate_title: "Real Estate Videos",
             cat_realestate_desc: "Cinematic property videos, walkthroughs, luxury real estate promos, and social media ads.",
-            cat_realestate_count: "2 Videos",
+            cat_realestate_count: "11 Videos",
             cat_promos_title: "Promo Videos",
             cat_promos_desc: "Professional promotional videos for brands, products, services, and businesses.",
-            cat_promos_count: "2 Videos",
+            cat_promos_count: "7 Promos",
             cat_ads_title: "Social Media Ads",
             cat_ads_desc: "High-impact videos designed to grab attention and increase engagement.",
-            cat_ads_count: "2 Videos",
-            cat_youtube_title: "YouTube Editing",
-            cat_youtube_desc: "Clean long-form video editing, intros, subtitles, pacing, sound design, and color correction.",
-            cat_youtube_count: "2 Videos",
-            cat_colorsound_title: "Color & Sound",
-            cat_colorsound_desc: "Improving the final look and feel of each video with professional colors, clean audio, music, and effects.",
-            cat_colorsound_count: "2 Videos",
+            cat_ads_count: "2 Ads",
             back_btn: "Back",
-            proj1_title: "Instagram Reel for a Fitness Coach",
-            proj1_desc: "A fast-paced reel utilizing colored captions and dynamic sound design to maximize watch time and engagement.",
-            proj2_title: "Cinematic Tour of a Luxury Villa",
-            proj2_desc: "Cinematic editing of a property tour featuring warm color grades and smooth gimbal stabilization reflecting premium quality.",
-            proj3_title: "App Launch Promo for a Delivery Platform",
-            proj3_desc: "High-energy promo showing app interface features, operations walkthrough, and clean visual graphics.",
-            proj4_title: "Facebook Video Ad for a Perfume Brand",
-            proj4_desc: "Engaging commercial ad built on luxurious macro shots, custom color styling, and pacing synchronized to music.",
-            proj5_title: "Malaysia Travel Vlog (15 min)",
-            proj5_desc: "Structuring long-form footage, managing flow, cutting gaps, adding sound elements, and color treating landscape footage.",
-            proj6_title: "Color Grading & Sound Master for a Short Film",
-            proj6_desc: "Matching multi-camera footage color palettes and designing clear speech audio and ambient environment soundscapes.",
-            proj7_title: "Tech Podcast Reel for a Content Creator",
-            proj7_desc: "Editing a short podcast clip with B-roll insertion and dynamic zooms synced to the speaker's tone.",
-            proj8_title: "Interior Tour of a Modern Madinaty Apartment",
-            proj8_desc: "Editing a fast-paced property walk-through for Instagram, highlighting natural light and modern decor elements.",
-            proj9_title: "Promotional Video for an Upscale Coffee Shop",
-            proj9_desc: "Crafting a brand promo using slow-motion coffee preparation shots to emphasize the shop's warm and premium ambiance.",
-            proj10_title: "Promo Video for a Youth Clothing Brand",
-            proj10_desc: "Action-cut promotional ad featuring trendy summer wear edits, smooth text motion, and heavy music pacing.",
-            proj11_title: "Software Engineering Explained Simply",
-            proj11_desc: "Editing a long-form tutorial by removing filler words, implementing clear screen captures, and adding side annotations.",
-            proj12_title: "Sound Treatment for a Cinematic Action Sequence",
-            proj12_desc: "Foley sound design and audio mastering for an action scene, blending background music with crisp hitting effects.",
+
+            // Project Titles & Descs (English)
+            proj_reel_1_title: "Plot 1307 Sevilla Real Estate Development",
+            proj_reel_1_desc: "Professional reel highlighting Plot 1307 for Sevilla Real Estate Development, featuring engaging captions and sound design.",
+            proj_reel_2_title: "Al-Rawda & Al-Dahabeya in Sadat City",
+            proj_reel_2_desc: "A fast-paced and engaging reel promoting land and properties in Al-Rawda and Al-Dahabeya in Sadat City.",
+            proj_reel_3_title: "Plot 60 Sevilla Real Estate Development",
+            proj_reel_3_desc: "Premium reel editing for Sevilla Real Estate Development showcasing details of land plot number 60.",
+            proj_reel_4_title: "Cairo Mall in Sadat City",
+            proj_reel_4_desc: "Innovative marketing reel highlighting services and shops at Cairo Mall, Sadat City.",
+            proj_reel_5_title: "Mazaya Mall in Sadat City",
+            proj_reel_5_desc: "Dynamic reel editing and premium sound design capturing the magnificence of Mazaya Mall in Sadat City.",
+
+            proj_re_1_title: "Full Ad for Bawabat Al-Safwa - Saudi Arabia",
+            proj_re_1_desc: "Full commercial production for Bawabat Al-Safwa Real Estate in Saudi Arabia, showcasing luxury developments.",
+            proj_re_2_title: "Luxury Hotel in KSA Near Al-Haram",
+            proj_re_2_desc: "Cinematic walkthrough of a high-end hotel near the Holy Mosque (Al-Haram) in Makkah, highlighting architectural luxury.",
+            proj_re_3_title: "Saudi Finance Project (Presented to Minister)",
+            proj_re_3_desc: "High-level corporate video production for the Saudi Finance project, officially presented to the Saudi Minister of Finance.",
+            proj_re_4_title: "PLY Apartment Video in 10th of Ramadan",
+            proj_re_4_desc: "Showcase of a PLY apartment in the 10th of Ramadan City, featuring fast cuts and visual enhancements.",
+            proj_re_5_title: "Land Plot in Al-Qurayyat - Saudi Arabia",
+            proj_re_5_desc: "Promotional video highlighting a prime investment land plot in Al-Qurayyat, Saudi Arabia.",
+            proj_re_6_title: "Rivana Obhur Residential Villas - Saudi Arabia",
+            proj_re_6_desc: "Cinematic editing showcasing the luxury Rivana Obhur residential villas project in Jeddah, Saudi Arabia.",
+            proj_re_7_title: "Masaken Al-Roya Villas - Riyadh",
+            proj_re_7_desc: "A premium tour of Masaken Al-Roya villas in Riyadh, highlighting beautiful interior design and spatial layouts.",
+            proj_re_8_title: "Al-Baha Villa at Mount Al-Buraydah - KSA",
+            proj_re_8_desc: "Stunning cinematic presentation of a luxury villa in Al-Baha at Mount Al-Buraydah with breathtaking scenic views.",
+            proj_re_9_title: "Mohafeth Al-Roya Residential Villas - KSA",
+            proj_re_9_desc: "Marketing video showcase for the high-end residential villas portfolio of Mohafeth Al-Roya Real Estate in Saudi Arabia.",
+            proj_re_10_title: "House in Neighborhood 2 - 10th of Ramadan",
+            proj_re_10_desc: "In-depth tour of a prime residential property in Neighborhood 2, 10th of Ramadan City.",
+            proj_re_11_title: "Apartment for Sale in 10th of Ramadan City",
+            proj_re_11_desc: "Marketing video for a residential apartment for sale in a prime location in 10th of Ramadan City.",
+
+            proj_promo_1_title: "Jeelan Engineering Promo - Saudi Arabia",
+            proj_promo_1_desc: "Energetic corporate promo showcasing engineering and construction works of Jeelan Engineering in Saudi Arabia.",
+            proj_promo_2_title: "Sevilla Real Estate Promo - Sadat City",
+            proj_promo_2_desc: "Complete marketing promotional video highlighting Sevilla Real Estate construction developments in Sadat City.",
+            proj_promo_3_title: "Qimam Emaar Projects Promo - Egypt",
+            proj_promo_3_desc: "Professional promo highlighting the residential and construction projects of Qimam Emaar in Egypt.",
+            proj_promo_4_title: "Al-Aziziyah Hotel Promo - Saudi Arabia",
+            proj_promo_4_desc: "Promotional brand video showcasing the premium hotel services and rooms of Al-Aziziyah Hotel in Saudi Arabia.",
+            proj_promo_5_title: "Memaar Company Promo - 10th of Ramadan",
+            proj_promo_5_desc: "Marketing promo for Memaar Contracting & Decor in 10th of Ramadan City, showcasing high-end finishes.",
+            proj_promo_6_title: "House in District 30",
+            proj_promo_6_desc: "Marketing promo highlighting the features and layout of a residential house in District 30.",
+            proj_promo_7_title: "Complete Promo for Shops in 10th of Ramadan",
+            proj_promo_7_desc: "Comprehensive commercial promo showcasing available shops and retail spaces in 10th of Ramadan City.",
+
+            proj_ad_1_title: "Fahma Restaurant Opening Commercial",
+            proj_ad_1_desc: "Dynamic social media opening ad for Fahma Restaurant, featuring fast pacing and delicious food presentation.",
+            proj_ad_2_title: "Grill Restaurant Opening Promo",
+            proj_ad_2_desc: "Spectacular opening promo for a new grill restaurant, highlighting signature dishes and festive vibes.",
+
             proj_btn_watch: "Watch Video",
             course_badge: "🎓 Courses Platform",
             course_title: "My Courses",
@@ -215,7 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
             contact_label_message: "Message",
             contact_placeholder_message: "Type your message details here...",
             contact_submit_btn: "Send Message",
-            footer_text: "© 2026 Abdo Oweis. All rights reserved."
+            footer_text: "© 2026 Abdo Owais. All rights reserved."
         }
     };
 
@@ -254,6 +306,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Tab Switching Logic ---
     function switchSection(targetId) {
+        const targetSection = document.getElementById(targetId);
+        if (targetSection && targetSection.classList.contains('active')) {
+            // If already on work, reset it back to main grid
+            if (targetId === 'work') {
+                activeDetailCategory = null;
+                if (portfolioDetailView && portfolioMainView) {
+                    portfolioDetailView.classList.add('hidden');
+                    portfolioMainView.classList.remove('hidden');
+                    if (typeof initScrollReveal === 'function') {
+                        initScrollReveal(portfolioMainView);
+                    }
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (mobileMenuOverlay) {
+                mobileMenuOverlay.classList.remove('active');
+            }
+            // Update URL hash
+            if (window.location.hash !== '#' + targetId) {
+                history.pushState(null, null, '#' + targetId);
+            }
+            return;
+        }
+
         sections.forEach(section => {
             section.classList.remove('active');
         });
@@ -268,7 +344,6 @@ document.addEventListener('DOMContentLoaded', () => {
             item.classList.remove('active');
         });
 
-        const targetSection = document.getElementById(targetId);
         if (targetSection) {
             targetSection.classList.add('active');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -295,11 +370,16 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Reset portfolio back to main category grid if switching to portfolio section
-        if (targetId === 'portfolio') {
+        // Reset portfolio back to main category grid if switching to work section
+        if (targetId === 'work') {
             activeDetailCategory = null;
             portfolioDetailView.classList.add('hidden');
             portfolioMainView.classList.remove('hidden');
+        }
+
+        // Update URL hash
+        if (window.location.hash !== '#' + targetId) {
+            history.pushState(null, null, '#' + targetId);
         }
 
         mobileMenuOverlay.classList.remove('active');
@@ -359,8 +439,8 @@ document.addEventListener('DOMContentLoaded', () => {
             portfolioMainView.classList.add('hidden');
             portfolioDetailView.classList.remove('hidden');
 
-            // Smooth scroll to top of portfolio container
-            document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth' });
+            // Smooth scroll to top of work container
+            document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
         });
     });
 
@@ -377,7 +457,7 @@ document.addEventListener('DOMContentLoaded', () => {
             initScrollReveal(portfolioMainView);
         }
 
-        document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
     });
 
     // Helper to update Detail Category Header texts/icon
@@ -549,6 +629,68 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- Video Modal Logic ---
+    const videoModal = document.getElementById('videoModal');
+    const videoIframe = document.getElementById('videoIframe');
+    const closeVideoModal = document.getElementById('closeVideoModalBtn');
+
+    if (videoModal && videoIframe) {
+        document.querySelectorAll('.project-card').forEach(card => {
+            const watchLink = card.querySelector('.project-link-btn');
+            const imgWrapper = card.querySelector('.project-img-wrapper');
+            
+            if (watchLink) {
+                const url = watchLink.getAttribute('href');
+                
+                // If it is a Google Drive link, load in iframe modal
+                if (url && url.includes('drive.google.com')) {
+                    let videoId = '';
+                    const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+                    if (match && match[1]) {
+                        videoId = match[1];
+                    }
+                    
+                    if (videoId) {
+                        const embedUrl = `https://drive.google.com/file/d/${videoId}/preview`;
+                        
+                        const playHandler = (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            videoIframe.src = embedUrl;
+                            videoModal.classList.add('active');
+                        };
+
+                        if (imgWrapper) imgWrapper.addEventListener('click', playHandler);
+                        watchLink.addEventListener('click', playHandler);
+                    }
+                } else if (url && (url.includes('tiktok.com') || url.includes('facebook.com') || url.includes('facebook.co') || url.includes('fb.watch'))) {
+                    // For TikTok/Facebook links, make sure clicking on the image wrapper opens the link in a new tab
+                    if (imgWrapper) {
+                        imgWrapper.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            window.open(url, '_blank');
+                        });
+                    }
+                }
+            }
+        });
+
+        if (closeVideoModal) {
+            closeVideoModal.addEventListener('click', () => {
+                videoModal.classList.remove('active');
+                videoIframe.src = '';
+            });
+        }
+
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                videoModal.classList.remove('active');
+                videoIframe.src = '';
+            }
+        });
+    }
+
     // --- Scroll Reveal Animation Logic ---
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -569,6 +711,59 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- Project Video Thumbnails Initialization ---
+    function initProjectThumbnails() {
+        const projectCards = document.querySelectorAll('.project-card');
+        projectCards.forEach(card => {
+            const placeholderImg = card.querySelector('.project-placeholder-img');
+            if (!placeholderImg) return;
+
+            // 1. Check if card has custom data-thumbnail
+            const customThumb = card.getAttribute('data-thumbnail');
+            if (customThumb) {
+                placeholderImg.style.backgroundImage = `url('${customThumb}')`;
+                return;
+            }
+
+            // 2. Otherwise, check for Google Drive link in watch button
+            const watchLink = card.querySelector('.project-link-btn');
+            if (watchLink) {
+                const url = watchLink.getAttribute('href');
+                if (url && url.includes('drive.google.com')) {
+                    // Extract Google Drive ID
+                    const match = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                    if (match && match[1]) {
+                        const fileId = match[1];
+                        // Use Google Drive thumbnail endpoint
+                        placeholderImg.style.backgroundImage = `url('https://drive.google.com/thumbnail?id=${fileId}&sz=w600')`;
+                    }
+                }
+            }
+        });
+    }
+
+    // --- Header Scroll Shrink Effect ---
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('.main-header');
+        if (header) {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        }
+    });
+
     // Run on initial load
+    initProjectThumbnails();
     initScrollReveal();
+
+    // Handle initial URL hash or load default 'work'
+    const hash = window.location.hash.substring(1);
+    const validSections = ['home', 'about', 'work'];
+    if (hash && validSections.includes(hash)) {
+        switchSection(hash);
+    } else {
+        switchSection('work');
+    }
 });
