@@ -279,6 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Elements ---
     const navItems = document.querySelectorAll('.nav-item');
     const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+    const mobileBottomNavItems = document.querySelectorAll('.mobile-bottom-nav-item');
     const sections = document.querySelectorAll('.content-section');
     const categoryCards = document.querySelectorAll('.category-card');
     const projectCards = document.querySelectorAll('.project-card');
@@ -344,6 +345,10 @@ document.addEventListener('DOMContentLoaded', () => {
             item.classList.remove('active');
         });
 
+        mobileBottomNavItems.forEach(item => {
+            item.classList.remove('active');
+        });
+
         if (targetSection) {
             targetSection.classList.add('active');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -365,6 +370,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         mobileNavItems.forEach(item => {
+            if (item.getAttribute('data-target') === targetId) {
+                item.classList.add('active');
+            }
+        });
+
+        mobileBottomNavItems.forEach(item => {
             if (item.getAttribute('data-target') === targetId) {
                 item.classList.add('active');
             }
@@ -394,6 +405,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     mobileNavItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = item.getAttribute('data-target');
+            switchSection(targetId);
+        });
+    });
+
+    mobileBottomNavItems.forEach(item => {
         item.addEventListener('click', (e) => {
             e.preventDefault();
             const targetId = item.getAttribute('data-target');
