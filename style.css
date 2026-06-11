@@ -1829,10 +1829,43 @@ html[dir="ltr"] .btn-primary i {
         filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.3));
     }
 
-    /* Double crop iframe on mobile to crop out bottom Google Drive controls as well */
-    .video-container iframe {
+    /* Full screen video modal on mobile for immersive playback and controls separation */
+    .video-modal-content {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+        border: none !important;
+        background: #000000 !important;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin: 0;
+    }
+
+    .video-modal-content .video-container {
+        width: 100% !important;
+        height: 100% !important;
+        padding-bottom: 0 !important; /* Remove aspect ratio padding */
+        position: relative;
+    }
+
+    .video-modal-content .video-container iframe {
+        position: absolute;
         top: -50px;
-        height: calc(100% + 100px);
+        left: 0;
+        width: 100%;
+        height: calc(100% + 50px);
+        border: none;
+    }
+
+    /* Adjust custom close button for full screen layout */
+    .close-video-modal {
+        top: 20px;
+        left: 20px;
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        z-index: 210; /* Above iframe */
     }
 }
 
