@@ -1,4 +1,330 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // --- Portfolio Projects Data ---
+    const projectsData = [
+        // Category 1: Reels (5 projects)
+        {
+            category: "reels",
+            thumbnail: "assets/thumb_reels_1.png",
+            title: {
+                ar: "قطعة 1307 شركة اشبيلية للتطوير العقاري",
+                en: "Plot 1307 Sevilla Real Estate Development"
+            },
+            desc: {
+                ar: "فيديو ريلز احترافي يستعرض تفاصيل القطعة 1307 لمشاريع شركة اشبيلية للتطوير العقاري مع كابشنز مميزة ومؤثرات صوتية.",
+                en: "Professional reel highlighting Plot 1307 for Sevilla Real Estate Development, featuring engaging captions and sound design."
+            },
+            url: "https://drive.google.com/file/d/1XcTyc0MtdEBP-UOqpY9mSVXXnLV7H_Pz/view?usp=drive_link",
+            portrait: true
+        },
+        {
+            category: "reels",
+            thumbnail: "assets/thumb_reels_2.png",
+            title: {
+                ar: "فيديو الروضة والذهبية بمدينة السادات",
+                en: "Al-Rawda & Al-Dahabeya in Sadat City"
+            },
+            desc: {
+                ar: "ريلز سريع وجذاب لترويج أراضي ومشاريع الروضة والذهبية بمدينة السادات.",
+                en: "A fast-paced and engaging reel promoting land and properties in Al-Rawda and Al-Dahabeya in Sadat City."
+            },
+            url: "https://drive.google.com/file/d/1CeAdxvjfgjVDZ0SnIEs2_1Esoomrnwlp/view?usp=drive_link",
+            portrait: true
+        },
+        {
+            category: "reels",
+            title: {
+                ar: "قطعة 60 شركة اشبيلية للتطوير العقاري",
+                en: "Plot 60 Sevilla Real Estate Development"
+            },
+            desc: {
+                ar: "مونتاج ريلز متميز لشركة اشبيلية للتطوير العقاري يستعرض تفاصيل قطعة الأرض رقم 60.",
+                en: "Premium reel editing for Sevilla Real Estate Development showcasing details of land plot number 60."
+            },
+            url: "https://drive.google.com/file/d/15vFTtRNT6s8IXz8lfxawYuhNb6V6IH8U/view?usp=drive_link",
+            portrait: true
+        },
+        {
+            category: "reels",
+            title: {
+                ar: "كايرو مول بمدينة السادات",
+                en: "Cairo Mall in Sadat City"
+            },
+            desc: {
+                ar: "ريلز تسويقي مبتكر يعرض الخدمات والمحلات التجارية المتاحة في كايرو مول بمدينة السادات.",
+                en: "Innovative marketing reel highlighting services and shops at Cairo Mall, Sadat City."
+            },
+            url: "https://drive.google.com/file/d/1KqPswNFMYr26oYK9zDu3hG3CYero0Ptm/view?usp=drive_link",
+            portrait: true
+        },
+        {
+            category: "reels",
+            title: {
+                ar: "مزايا مول بمدينة السادات",
+                en: "Mazaya Mall in Sadat City"
+            },
+            desc: {
+                ar: "مونتاج ريلز ديناميكي وتصميم صوتي مميز يعكس روعة مزايا مول بمدينة السادات.",
+                en: "Dynamic reel editing and premium sound design capturing the magnificence of Mazaya Mall in Sadat City."
+            },
+            url: "https://drive.google.com/file/d/181PvG025or-PEm1kUGxCJ1YOcFPgqFby/view?usp=drive_link",
+            portrait: true
+        },
+        // Category 2: Real Estate (11 projects)
+        {
+            category: "realestate",
+            title: {
+                ar: "اعلان كامل لشركة بوابة الصفوة السعودية",
+                en: "Full Ad for Bawabat Al-Safwa - Saudi Arabia"
+            },
+            desc: {
+                ar: "مونتاج إعلاني متكامل لشركة بوابة الصفوة العقارية بالسعودية يعرض مشاريعها الفاخرة بأسلوب سينمائي.",
+                en: "Full commercial production for Bawabat Al-Safwa Real Estate in Saudi Arabia, showcasing luxury developments."
+            },
+            url: "https://drive.google.com/file/d/1Enue0mOc9yvUbqHQxTuK75VsEhtrzFTf/view?usp=drive_link"
+        },
+        {
+            category: "realestate",
+            title: {
+                ar: "فندق راقي بالسعودية بالقرب من الحرم المكي",
+                en: "Luxury Hotel in KSA Near Al-Haram"
+            },
+            desc: {
+                ar: "جولة فيديو سينمائية لفندق راقي بالقرب من الحرم المكي الشريف، مع إبراز الفخامة وجمال التصاميم.",
+                en: "Cinematic walkthrough of a high-end hotel near the Holy Mosque (Al-Haram) in Makkah, highlighting architectural luxury."
+            },
+            url: "https://drive.google.com/file/d/1JrVfuU6tp5DWghkfKWoq5CRLKGZ79mn8/view?usp=drive_link"
+        },
+        {
+            category: "realestate",
+            title: {
+                ar: "مشروع المالية السعودي وتم عرضه علي وزير المالية السعودي",
+                en: "Saudi Finance Project (Presented to Minister)"
+            },
+            desc: {
+                ar: "مونتاج فيديو تعريفي احترافي لمشروع وزارة المالية السعودية، والذي تم عرضه رسميًا على وزير المالية السعودي.",
+                en: "High-level corporate video production for the Saudi Finance project, officially presented to the Saudi Minister of Finance."
+            },
+            url: "https://drive.google.com/file/d/1POe4RraVDWGnsQPWqFd4L4i0XKFmn-GK/view?usp=drive_link"
+        },
+        {
+            category: "realestate",
+            thumbnail: "assets/thumb_realestate_1.png",
+            title: {
+                ar: "فيديو ply لشقة بمدينة العاشر من رمضان",
+                en: "PLY Apartment Video in 10th of Ramadan"
+            },
+            desc: {
+                ar: "استعراض شقة PLY بمدينة العاشر من رمضان، مع مونتاج سريع وتأثيرات بصرية ممتازة.",
+                en: "Showcase of a PLY apartment in the 10th of Ramadan City, featuring fast cuts and visual enhancements."
+            },
+            url: "https://www.tiktok.com/@geedoo26"
+        },
+        {
+            category: "realestate",
+            thumbnail: "assets/thumb_realestate_2.png",
+            title: {
+                ar: "قطعة ارض بالقريات بالسعودية",
+                en: "Land Plot in Al-Qurayyat - Saudi Arabia"
+            },
+            desc: {
+                ar: "فيديو ترويجي لقطعة أرض تجارية واستثمارية مميزة في القريات بالمملكة العربية السعودية.",
+                en: "Promotional video highlighting a prime investment land plot in Al-Qurayyat, Saudi Arabia."
+            },
+            url: "https://www.tiktok.com/@geedoo26"
+        },
+        {
+            category: "realestate",
+            thumbnail: "assets/thumb_realestate_3.png",
+            title: {
+                ar: "مشروع ريفانا ابحر فلل سكنية بالسعودية",
+                en: "Rivana Obhur Residential Villas - Saudi Arabia"
+            },
+            desc: {
+                ar: "مونتاج سينمائي يستعرض مشروع فلل ريفانا أبحر السكنية الفاخرة بمدينة جدة بالسعودية.",
+                en: "Cinematic editing showcasing the luxury Rivana Obhur residential villas project in Jeddah, Saudi Arabia."
+            },
+            url: "https://www.tiktok.com/@geedoo26"
+        },
+        {
+            category: "realestate",
+            thumbnail: "assets/thumb_realestate_1.png",
+            title: {
+                ar: "فيلل مساكن الرؤية العقارية بالرياض",
+                en: "Masaken Al-Roya Villas - Riyadh"
+            },
+            desc: {
+                ar: "جولة مميزة داخل فلل مساكن الرؤية العقارية في الرياض تظهر جمال الديكورات واستغلال المساحات.",
+                en: "A premium tour of Masaken Al-Roya villas in Riyadh, highlighting beautiful interior design and spatial layouts."
+            },
+            url: "https://www.tiktok.com/@geedoo26"
+        },
+        {
+            category: "realestate",
+            thumbnail: "assets/thumb_realestate_2.png",
+            title: {
+                ar: "فيلا الباحة بجبل البريدة بالسعودية",
+                en: "Al-Baha Villa at Mount Al-Buraydah - KSA"
+            },
+            desc: {
+                ar: "استعراض سينمائي خلاب لفيلا فاخرة في الباحة بجبل البريدة، بلقطات طبيعية وانتقالات رائعة.",
+                en: "Stunning cinematic presentation of a luxury villa in Al-Baha at Mount Al-Buraydah with breathtaking scenic views."
+            },
+            url: "https://www.tiktok.com/@geedoo26"
+        },
+        {
+            category: "realestate",
+            thumbnail: "assets/thumb_realestate_3.png",
+            title: {
+                ar: "فيلل سكنية لشركة محافظ الرؤي العقارية بالسعودية",
+                en: "Mohafeth Al-Roya Residential Villas - KSA"
+            },
+            desc: {
+                ar: "مونتاج ترويجي لسلسلة الفلل السكنية الفخمة التابعة لشركة محافظ الرؤي العقارية.",
+                en: "Marketing video showcase for the high-end residential villas portfolio of Mohafeth Al-Roya Real Estate in Saudi Arabia."
+            },
+            url: "https://www.tiktok.com/@geedoo26"
+        },
+        {
+            category: "realestate",
+            thumbnail: "assets/thumb_realestate_1.png",
+            title: {
+                ar: "بيت في المجاورة 2 بالعاشر من رمضان",
+                en: "House in Neighborhood 2 - 10th of Ramadan"
+            },
+            desc: {
+                ar: "جولة تفصيلية داخل عقار سكني متميز بالمجاورة الثانية في مدينة العاشر من رمضان.",
+                en: "In-depth tour of a prime residential property in Neighborhood 2, 10th of Ramadan City."
+            },
+            url: "https://www.tiktok.com/@geedoo26"
+        },
+        {
+            category: "realestate",
+            title: {
+                ar: "شقة للبيع بالعاشر من رمضان",
+                en: "Apartment for Sale in 10th of Ramadan City"
+            },
+            desc: {
+                ar: "إعلان تسويقي لعرض شقة سكنية معروضة للبيع بموقع مميز وتفاصيل كاملة بالعاشر من رمضان.",
+                en: "Marketing video for a residential apartment for sale in a prime location in 10th of Ramadan City."
+            },
+            url: "https://drive.google.com/file/d/168zzqvakSEctgz3Y_dPacHkUS3ZdhOfg/view?usp=drive_link"
+        },
+        // Category 3: Promos (7 projects)
+        {
+            category: "promos",
+            thumbnail: "assets/thumb_promos_2.png",
+            title: {
+                ar: "برومو لشركة جيلان الهندسية في السعودية",
+                en: "Jeelan Engineering Promo - Saudi Arabia"
+            },
+            desc: {
+                ar: "برومو حماسي لشركة جيلان الهندسية بالسعودية يستعرض أعمالها الإنشائية وتجهيزاتها الكبرى.",
+                en: "Energetic corporate promo showcasing engineering and construction works of Jeelan Engineering in Saudi Arabia."
+            },
+            url: "https://drive.google.com/file/d/1bSS9QYyk_B0obWsoKjU9BmPJV92quUIL/view?usp=drive_link"
+        },
+        {
+            category: "promos",
+            thumbnail: "assets/thumb_promos_3.png",
+            title: {
+                ar: "برومو مشاريع شركة اشبيلية للتطوير العقاري بمدينة السادات",
+                en: "Sevilla Real Estate Promo - Sadat City"
+            },
+            desc: {
+                ar: "برومو تسويقي متكامل لمشاريع شركة اشبيلية للتطوير العقاري في مدينة السادات لإبراز تطور الإنشاءات.",
+                en: "Complete marketing promotional video highlighting Sevilla Real Estate construction developments in Sadat City."
+            },
+            url: "https://drive.google.com/file/d/1x0CR6TeIhUsvXHSQyj4GVVN61ISJ7AuA/view?usp=drive_link"
+        },
+        {
+            category: "promos",
+            title: {
+                ar: "برومو مشاريع شركة قمم اعمار بجمهورية مصر العربية",
+                en: "Qimam Emaar Projects Promo - Egypt"
+            },
+            desc: {
+                ar: "برومو احترافي يعرض المشاريع السكنية والإنشائية لشركة قمم إعمار في مصر.",
+                en: "Professional promo highlighting the residential and construction projects of Qimam Emaar in Egypt."
+            },
+            url: "https://drive.google.com/file/d/1xwwwk7NksI48qgtc39zAsTi-HSmMZ_IC/view?usp=drive_link"
+        },
+        {
+            category: "promos",
+            thumbnail: "assets/thumb_promos_1.png",
+            title: {
+                ar: "برومو فندق العزيزية بالسعودية",
+                en: "Al-Aziziyah Hotel Promo - Saudi Arabia"
+            },
+            desc: {
+                ar: "برومو تعريفي لفندق العزيزية بالسعودية يبرز الخدمات الفندقية الراقية والغرف المتميزة.",
+                en: "Promotional brand video showcasing the premium hotel services and rooms of Al-Aziziyah Hotel in Saudi Arabia."
+            },
+            url: "https://www.tiktok.com/@geedoo26"
+        },
+        {
+            category: "promos",
+            title: {
+                ar: "برومو شركة معمار بالعاشر من رمضان",
+                en: "Memaar Company Promo - 10th of Ramadan"
+            },
+            desc: {
+                ar: "برومو تسويقي لشركة معمار للمقاولات والديكور في العاشر من رمضان يبرز تشطيباتها الفخمة.",
+                en: "Marketing promo for Memaar Contracting & Decor in 10th of Ramadan City, showcasing high-end finishes."
+            },
+            url: "https://drive.google.com/file/d/1_fdJ0tllDXXhLKSw9vhAScQ91g98NwiD/view?usp=drive_link"
+        },
+        {
+            category: "promos",
+            title: {
+                ar: "بيت بالحي 30",
+                en: "House in District 30"
+            },
+            desc: {
+                ar: "برومو تسويقي يعرض تفاصيل وجماليات بيت سكني بالحي الثلاثين بأسلوب مونتاج سينمائي مميز.",
+                en: "Marketing promo highlighting the features and layout of a residential house in District 30."
+            },
+            url: "https://drive.google.com/file/d/1ahGV97ohFpnGmqIE0nwWHJA3xcd3jgeN/view?usp=drive_link"
+        },
+        {
+            category: "promos",
+            title: {
+                ar: "برومو كامل لمحلات بالعاشر من رمضان",
+                en: "Complete Promo for Shops in 10th of Ramadan"
+            },
+            desc: {
+                ar: "برومو إعلاني متكامل لعرض المحلات التجارية والمساحات الاستثمارية المتاحة بالعاشر من رمضان.",
+                en: "Comprehensive commercial promo showcasing available shops and retail spaces in 10th of Ramadan City."
+            },
+            url: "https://drive.google.com/file/d/1IsYELDDOcrB-vbueSBIuVbUByW96vBea/view?usp=drive_link"
+        },
+        // Category 4: Ads (2 projects)
+        {
+            category: "ads",
+            thumbnail: "assets/thumb_ads_1.png",
+            title: {
+                ar: "اعلان لافتتاح مطعم فحمه",
+                en: "Fahma Restaurant Opening Commercial"
+            },
+            desc: {
+                ar: "إعلان سوشيال ميديا حماسي وجذاب لافتتاح مطعم فحمة، يعتمد على الإيقاع السريع والتلوين الشهي للوجبات.",
+                en: "Dynamic social media opening ad for Fahma Restaurant, featuring fast pacing and delicious food presentation."
+            },
+            url: "https://web.facebook.com/reel/4428839557437492?_rdc=1&_rdr"
+        },
+        {
+            category: "ads",
+            title: {
+                ar: "برومو افتتاح مطعم مشويات",
+                en: "Grill Restaurant Opening Promo"
+            },
+            desc: {
+                ar: "برومو إعلاني مميز لافتتاح مطعم مشويات جديد يعرض الأطباق الرئيسية وأجواء الافتتاح المبهجة.",
+                en: "Spectacular opening promo for a new grill restaurant, highlighting signature dishes and festive vibes."
+            },
+            url: "https://drive.google.com/file/d/1nAwEvnFPUr_7kdebqbl-BDPLK2e99B62/view?usp=drivesdk"
+        }
+    ];
+
     // --- Translation Database ---
     const translations = {
         ar: {
@@ -46,73 +372,13 @@ document.addEventListener('DOMContentLoaded', () => {
             categories_subtitle: "اضغط على أي كرت لمشاهدة الأعمال",
             cat_reels_title: "الريلزات",
             cat_reels_desc: "فيديوهات قصيرة سريعة وجذابة لمنصات إنستغرام، تيك توك، فيسبوك، ويوتيوب شورتس.",
-            cat_reels_count: "5 ريلزات",
             cat_realestate_title: "فيديوهات العقارات",
             cat_realestate_desc: "فيديوهات عقارية سينمائية، جولات داخلية، بروموهات للعقارات الفاخرة، وإعلانات السوشيال ميديا.",
-            cat_realestate_count: "11 فيديو",
             cat_promos_title: "بروموهات ترويجية",
             cat_promos_desc: "فيديوهات ترويجية احترافية للعلامات التجارية، المنتجات، الخدمات، والشركات.",
-            cat_promos_count: "7 بروموهات",
             cat_ads_title: "إعلانات سوشيال ميديا",
             cat_ads_desc: "فيديوهات عالية التأثير مصممة لجذب الانتباه وزيادة التفاعل والتحويلات.",
-            cat_ads_count: "2 فيديو",
             back_btn: "رجوع",
-            
-            // Project Titles & Descs (Arabic)
-            proj_reel_1_title: "قطعة 1307 شركة اشبيلية للتطوير العقاري",
-            proj_reel_1_desc: "فيديو ريلز احترافي يستعرض تفاصيل القطعة 1307 لمشاريع شركة اشبيلية للتطوير العقاري مع كابشنز مميزة ومؤثرات صوتية.",
-            proj_reel_2_title: "فيديو الروضة والذهبية بمدينة السادات",
-            proj_reel_2_desc: "ريلز سريع وجذاب لترويج أراضي ومشاريع الروضة والذهبية بمدينة السادات.",
-            proj_reel_3_title: "قطعة 60 شركة اشبيلية للتطوير العقاري",
-            proj_reel_3_desc: "مونتاج ريلز متميز لشركة اشبيلية للتطوير العقاري يستعرض تفاصيل قطعة الأرض رقم 60.",
-            proj_reel_4_title: "كايرو مول بمدينة السادات",
-            proj_reel_4_desc: "ريلز تسويقي مبتكر يعرض الخدمات والمحلات التجارية المتاحة في كايرو مول بمدينة السادات.",
-            proj_reel_5_title: "مزايا مول بمدينة السادات",
-            proj_reel_5_desc: "مونتاج ريلز ديناميكي وتصميم صوتي مميز يعكس روعة مزايا مول بمدينة السادات.",
-
-            proj_re_1_title: "اعلان كامل لشركة بوابة الصفوة السعودية",
-            proj_re_1_desc: "مونتاج إعلاني متكامل لشركة بوابة الصفوة العقارية بالسعودية يعرض مشاريعها الفاخرة بأسلوب سينمائي.",
-            proj_re_2_title: "فندق راقي بالسعودية بالقرب من الحرم المكي",
-            proj_re_2_desc: "جولة فيديو سينمائية لفندق راقي بالقرب من الحرم المكي الشريف، مع إبراز الفخامة وجمال التصاميم.",
-            proj_re_3_title: "مشروع المالية السعودي وتم عرضه علي وزير المالية السعودي",
-            proj_re_3_desc: "مونتاج فيديو تعريفي احترافي لمشروع وزارة المالية السعودية، والذي تم عرضه رسميًا على وزير المالية السعودي.",
-            proj_re_4_title: "فيديو ply لشقة بمدينة العاشر من رمضان",
-            proj_re_4_desc: "استعراض شقة PLY بمدينة العاشر من رمضان، مع مونتاج سريع وتأثيرات بصرية ممتازة.",
-            proj_re_5_title: "قطعة ارض بالقريات بالسعودية",
-            proj_re_5_desc: "فيديو ترويجي لقطعة أرض تجارية واستثمارية مميزة في القريات بالمملكة العربية السعودية.",
-            proj_re_6_title: "مشروع ريفانا ابحر فلل سكنية بالسعودية",
-            proj_re_6_desc: "مونتاج سينمائي يستعرض مشروع فلل ريفانا أبحر السكنية الفاخرة بمدينة جدة بالسعودية.",
-            proj_re_7_title: "فيلل مساكن الرؤية العقارية بالرياض",
-            proj_re_7_desc: "جولة مميزة داخل فلل مساكن الرؤية العقارية في الرياض تظهر جمال الديكورات واستغلال المساحات.",
-            proj_re_8_title: "فيلا الباحة بجبل البريدة بالسعودية",
-            proj_re_8_desc: "استعراض سينمائي خلاب لفيلا فاخرة في الباحة بجبل البريدة، بلقطات طبيعية وانتقالات رائعة.",
-            proj_re_9_title: "فيلل سكنية لشركة محافظ الرؤي العقارية بالسعودية",
-            proj_re_9_desc: "مونتاج ترويجي لسلسلة الفلل السكنية الفخمة التابعة لشركة محافظ الرؤي العقارية.",
-            proj_re_10_title: "بيت في المجاورة 2 بالعاشر من رمضان",
-            proj_re_10_desc: "جولة تفصيلية داخل عقار سكني متميز بالمجاورة الثانية في مدينة العاشر من رمضان.",
-            proj_re_11_title: "شقة للبيع بالعاشر من رمضان",
-            proj_re_11_desc: "إعلان تسويقي لعرض شقة سكنية معروضة للبيع بموقع مميز وتفاصيل كاملة بالعاشر من رمضان.",
-
-            proj_promo_1_title: "برومو لشركة جيلان الهندسية في السعودية",
-            proj_promo_1_desc: "برومو حماسي لشركة جيلان الهندسية بالسعودية يستعرض أعمالها الإنشائية وتجهيزاتها الكبرى.",
-            proj_promo_2_title: "برومو مشاريع شركة اشبيلية للتطوير العقاري بمدينة السادات",
-            proj_promo_2_desc: "برومو تسويقي متكامل لمشاريع شركة اشبيلية للتطوير العقاري في مدينة السادات لإبراز تطور الإنشاءات.",
-            proj_promo_3_title: "برومو مشاريع شركة قمم اعمار بجمهورية مصر العربية",
-            proj_promo_3_desc: "برومو احترافي يعرض المشاريع السكنية والإنشائية لشركة قمم إعمار في مصر.",
-            proj_promo_4_title: "برومو فندق العزيزية بالسعودية",
-            proj_promo_4_desc: "برومو تعريفي لفندق العزيزية بالسعودية يبرز الخدمات الفندقية الراقية والغرف المتميزة.",
-            proj_promo_5_title: "برومو شركة معمار بالعاشر من رمضان",
-            proj_promo_5_desc: "برومو تسويقي لشركة معمار للمقاولات والديكور في العاشر من رمضان يبرز تشطيباتها الفخمة.",
-            proj_promo_6_title: "بيت بالحي 30",
-            proj_promo_6_desc: "برومو تسويقي يعرض تفاصيل وجماليات بيت سكني بالحي الثلاثين بأسلوب مونتاج سينمائي مميز.",
-            proj_promo_7_title: "برومو كامل لمحلات بالعاشر من رمضان",
-            proj_promo_7_desc: "برومو إعلاني متكامل لعرض المحلات التجارية والمساحات الاستثمارية المتاحة بالعاشر من رمضان.",
-
-            proj_ad_1_title: "اعلان لافتتاح مطعم فحمه",
-            proj_ad_1_desc: "إعلان سوشيال ميديا حماسي وجذاب لافتتاح مطعم فحمة، يعتمد على الإيقاع السريع والتلوين الشهي للوجبات.",
-            proj_ad_2_title: "برومو افتتاح مطعم مشويات",
-            proj_ad_2_desc: "برومو إعلاني مميز لافتتاح مطعم مشويات جديد يعرض الأطباق الرئيسية وأجواء الافتتاح المبهجة.",
-
             proj_btn_watch: "شاهد العمل",
             course_badge: "🎓 منصة الكورسات",
             course_title: "دوراتي التعليمية",
@@ -180,73 +446,13 @@ document.addEventListener('DOMContentLoaded', () => {
             categories_subtitle: "Click on any card to view works",
             cat_reels_title: "Reels Editing",
             cat_reels_desc: "Fast-paced, engaging short-form videos for Instagram, TikTok, Facebook, and YouTube Shorts.",
-            cat_reels_count: "5 Reels",
             cat_realestate_title: "Real Estate Videos",
             cat_realestate_desc: "Cinematic property videos, walkthroughs, luxury real estate promos, and social media ads.",
-            cat_realestate_count: "11 Videos",
             cat_promos_title: "Promo Videos",
             cat_promos_desc: "Professional promotional videos for brands, products, services, and businesses.",
-            cat_promos_count: "7 Promos",
             cat_ads_title: "Social Media Ads",
             cat_ads_desc: "High-impact videos designed to grab attention and increase engagement.",
-            cat_ads_count: "2 Ads",
             back_btn: "Back",
-
-            // Project Titles & Descs (English)
-            proj_reel_1_title: "Plot 1307 Sevilla Real Estate Development",
-            proj_reel_1_desc: "Professional reel highlighting Plot 1307 for Sevilla Real Estate Development, featuring engaging captions and sound design.",
-            proj_reel_2_title: "Al-Rawda & Al-Dahabeya in Sadat City",
-            proj_reel_2_desc: "A fast-paced and engaging reel promoting land and properties in Al-Rawda and Al-Dahabeya in Sadat City.",
-            proj_reel_3_title: "Plot 60 Sevilla Real Estate Development",
-            proj_reel_3_desc: "Premium reel editing for Sevilla Real Estate Development showcasing details of land plot number 60.",
-            proj_reel_4_title: "Cairo Mall in Sadat City",
-            proj_reel_4_desc: "Innovative marketing reel highlighting services and shops at Cairo Mall, Sadat City.",
-            proj_reel_5_title: "Mazaya Mall in Sadat City",
-            proj_reel_5_desc: "Dynamic reel editing and premium sound design capturing the magnificence of Mazaya Mall in Sadat City.",
-
-            proj_re_1_title: "Full Ad for Bawabat Al-Safwa - Saudi Arabia",
-            proj_re_1_desc: "Full commercial production for Bawabat Al-Safwa Real Estate in Saudi Arabia, showcasing luxury developments.",
-            proj_re_2_title: "Luxury Hotel in KSA Near Al-Haram",
-            proj_re_2_desc: "Cinematic walkthrough of a high-end hotel near the Holy Mosque (Al-Haram) in Makkah, highlighting architectural luxury.",
-            proj_re_3_title: "Saudi Finance Project (Presented to Minister)",
-            proj_re_3_desc: "High-level corporate video production for the Saudi Finance project, officially presented to the Saudi Minister of Finance.",
-            proj_re_4_title: "PLY Apartment Video in 10th of Ramadan",
-            proj_re_4_desc: "Showcase of a PLY apartment in the 10th of Ramadan City, featuring fast cuts and visual enhancements.",
-            proj_re_5_title: "Land Plot in Al-Qurayyat - Saudi Arabia",
-            proj_re_5_desc: "Promotional video highlighting a prime investment land plot in Al-Qurayyat, Saudi Arabia.",
-            proj_re_6_title: "Rivana Obhur Residential Villas - Saudi Arabia",
-            proj_re_6_desc: "Cinematic editing showcasing the luxury Rivana Obhur residential villas project in Jeddah, Saudi Arabia.",
-            proj_re_7_title: "Masaken Al-Roya Villas - Riyadh",
-            proj_re_7_desc: "A premium tour of Masaken Al-Roya villas in Riyadh, highlighting beautiful interior design and spatial layouts.",
-            proj_re_8_title: "Al-Baha Villa at Mount Al-Buraydah - KSA",
-            proj_re_8_desc: "Stunning cinematic presentation of a luxury villa in Al-Baha at Mount Al-Buraydah with breathtaking scenic views.",
-            proj_re_9_title: "Mohafeth Al-Roya Residential Villas - KSA",
-            proj_re_9_desc: "Marketing video showcase for the high-end residential villas portfolio of Mohafeth Al-Roya Real Estate in Saudi Arabia.",
-            proj_re_10_title: "House in Neighborhood 2 - 10th of Ramadan",
-            proj_re_10_desc: "In-depth tour of a prime residential property in Neighborhood 2, 10th of Ramadan City.",
-            proj_re_11_title: "Apartment for Sale in 10th of Ramadan City",
-            proj_re_11_desc: "Marketing video for a residential apartment for sale in a prime location in 10th of Ramadan City.",
-
-            proj_promo_1_title: "Jeelan Engineering Promo - Saudi Arabia",
-            proj_promo_1_desc: "Energetic corporate promo showcasing engineering and construction works of Jeelan Engineering in Saudi Arabia.",
-            proj_promo_2_title: "Sevilla Real Estate Promo - Sadat City",
-            proj_promo_2_desc: "Complete marketing promotional video highlighting Sevilla Real Estate construction developments in Sadat City.",
-            proj_promo_3_title: "Qimam Emaar Projects Promo - Egypt",
-            proj_promo_3_desc: "Professional promo highlighting the residential and construction projects of Qimam Emaar in Egypt.",
-            proj_promo_4_title: "Al-Aziziyah Hotel Promo - Saudi Arabia",
-            proj_promo_4_desc: "Promotional brand video showcasing the premium hotel services and rooms of Al-Aziziyah Hotel in Saudi Arabia.",
-            proj_promo_5_title: "Memaar Company Promo - 10th of Ramadan",
-            proj_promo_5_desc: "Marketing promo for Memaar Contracting & Decor in 10th of Ramadan City, showcasing high-end finishes.",
-            proj_promo_6_title: "House in District 30",
-            proj_promo_6_desc: "Marketing promo highlighting the features and layout of a residential house in District 30.",
-            proj_promo_7_title: "Complete Promo for Shops in 10th of Ramadan",
-            proj_promo_7_desc: "Comprehensive commercial promo showcasing available shops and retail spaces in 10th of Ramadan City.",
-
-            proj_ad_1_title: "Fahma Restaurant Opening Commercial",
-            proj_ad_1_desc: "Dynamic social media opening ad for Fahma Restaurant, featuring fast pacing and delicious food presentation.",
-            proj_ad_2_title: "Grill Restaurant Opening Promo",
-            proj_ad_2_desc: "Spectacular opening promo for a new grill restaurant, highlighting signature dishes and festive vibes.",
-
             proj_btn_watch: "Watch Video",
             course_badge: "🎓 Courses Platform",
             course_title: "My Courses",
@@ -271,6 +477,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    // Calculate dynamic counts and inject them into translations
+    const categoryCounts = { reels: 0, realestate: 0, promos: 0, ads: 0 };
+    projectsData.forEach(p => {
+        if (categoryCounts[p.category] !== undefined) {
+            categoryCounts[p.category]++;
+        }
+    });
+
+    translations.ar.cat_reels_count = `${categoryCounts.reels} ريلزات`;
+    translations.ar.cat_realestate_count = `${categoryCounts.realestate} فيديو`;
+    translations.ar.cat_promos_count = `${categoryCounts.promos} بروموهات`;
+    translations.ar.cat_ads_count = `${categoryCounts.ads} فيديو`;
+
+    translations.en.cat_reels_count = `${categoryCounts.reels} ${categoryCounts.reels === 1 ? 'Reel' : 'Reels'}`;
+    translations.en.cat_realestate_count = `${categoryCounts.realestate} ${categoryCounts.realestate === 1 ? 'Video' : 'Videos'}`;
+    translations.en.cat_promos_count = `${categoryCounts.promos} ${categoryCounts.promos === 1 ? 'Promo' : 'Promos'}`;
+    translations.en.cat_ads_count = `${categoryCounts.ads} ${categoryCounts.ads === 1 ? 'Ad' : 'Ads'}`;
+
     // Current language tracking ('ar' by default)
     let currentLang = 'ar';
     // Active sub-page category tracker (null when not in detail view)
@@ -282,6 +506,59 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileBottomNavItems = document.querySelectorAll('.mobile-bottom-nav-item');
     const sections = document.querySelectorAll('.content-section');
     const categoryCards = document.querySelectorAll('.category-card');
+
+    // --- Dynamic Projects Renderer ---
+    const projectsGrid = document.getElementById('projectsGrid');
+
+    function renderProjects() {
+        if (!projectsGrid) return;
+        projectsGrid.innerHTML = '';
+        const placeholderClasses = ['design-img-1', 'web-img-1', 'design-img-2', 'video-img-1', 'web-img-2'];
+
+        projectsData.forEach((project, idx) => {
+            const card = document.createElement('div');
+            card.className = 'project-card scroll-reveal reveal-fade-up';
+            card.setAttribute('data-cat', project.category);
+            
+            if (project.thumbnail) {
+                card.setAttribute('data-thumbnail', project.thumbnail);
+            }
+            if (project.portrait) {
+                card.setAttribute('data-portrait', 'true');
+            }
+
+            const phClass = placeholderClasses[idx % placeholderClasses.length];
+
+            const titleText = currentLang === 'ar' ? project.title.ar : project.title.en;
+            const descText = currentLang === 'ar' ? project.desc.ar : project.desc.en;
+            const tagText = translations[currentLang][`cat_${project.category}_title`] || '';
+            const btnText = translations[currentLang]['proj_btn_watch'] || 'شاهد العمل';
+
+            card.innerHTML = `
+                <div class="project-img-wrapper">
+                    <div class="project-placeholder-img ${phClass}">
+                        <i class="fa-solid fa-play play-overlay-icon"></i>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <span class="project-tag">${tagText}</span>
+                    <h4 class="project-title">${titleText}</h4>
+                    <p class="project-desc">${descText}</p>
+                    <div class="project-links">
+                        <a href="${project.url}" target="_blank" class="project-link-btn">
+                            <i class="fa-solid fa-play"></i> <span>${btnText}</span>
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            projectsGrid.appendChild(card);
+        });
+    }
+
+    // Render projects dynamically into projectsGrid on initial load
+    renderProjects();
+
     const projectCards = document.querySelectorAll('.project-card');
     const themeToggleBtn = document.getElementById('themeToggle');
     const body = document.body;
@@ -566,6 +843,32 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
+        // Update dynamic project cards translation in-place
+        if (projectsGrid) {
+            const cards = projectsGrid.querySelectorAll('.project-card');
+            cards.forEach((card, idx) => {
+                const project = projectsData[idx];
+                if (!project) return;
+
+                const titleText = lang === 'ar' ? project.title.ar : project.title.en;
+                const descText = lang === 'ar' ? project.desc.ar : project.desc.en;
+                const tagText = translations[lang][`cat_${project.category}_title`] || '';
+                const btnText = translations[lang]['proj_btn_watch'] || 'شاهد العمل';
+
+                const tagEl = card.querySelector('.project-tag');
+                if (tagEl) tagEl.innerText = tagText;
+
+                const titleEl = card.querySelector('.project-title');
+                if (titleEl) titleEl.innerText = titleText;
+
+                const descEl = card.querySelector('.project-desc');
+                if (descEl) descEl.innerText = descText;
+
+                const btnTextEl = card.querySelector('.project-link-btn span');
+                if (btnTextEl) btnTextEl.innerText = btnText;
+            });
+        }
+
         // 4. Update Category Detail view dynamically if active
         if (activeDetailCategory) {
             updateDetailHeader(activeDetailCategory);
@@ -703,13 +1006,56 @@ document.addEventListener('DOMContentLoaded', () => {
                         watchLink.addEventListener('click', playHandler);
                     }
                 } else if (url && (url.includes('tiktok.com') || url.includes('facebook.com') || url.includes('facebook.co') || url.includes('fb.watch'))) {
-                    // For TikTok/Facebook links, make sure clicking on the image wrapper opens the link in a new tab
-                    if (imgWrapper) {
-                        imgWrapper.addEventListener('click', (e) => {
+                    // Check if it is a specific embeddable video link
+                    let isEmbeddable = false;
+                    let embedUrl = '';
+
+                    if (url.includes('tiktok.com') && url.includes('/video/')) {
+                        const match = url.match(/\/video\/([0-9]+)/);
+                        if (match && match[1]) {
+                            const videoId = match[1];
+                            embedUrl = `https://www.tiktok.com/embed/v2/${videoId}`;
+                            isEmbeddable = true;
+                        }
+                    } else if (url.includes('facebook.com') || url.includes('facebook.co') || url.includes('fb.watch')) {
+                        const isProfile = url.includes('/profile.php') || (!url.includes('/videos/') && !url.includes('/watch') && !url.includes('/posts/') && !url.includes('fb.watch'));
+                        if (!isProfile) {
+                            embedUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=0`;
+                            isEmbeddable = true;
+                        }
+                    }
+
+                    if (isEmbeddable && embedUrl) {
+                        const playHandler = (e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+
+                            // Set portrait/landscape modal sizes
+                            const isPortrait = card.getAttribute('data-portrait') === 'true' || card.getAttribute('data-cat') === 'reels';
+                            if (isPortrait) {
+                                videoModal.classList.add('modal-vertical');
+                            } else {
+                                videoModal.classList.remove('modal-vertical');
+                            }
+
+                            videoIframe.src = embedUrl;
+                            videoModal.classList.add('active');
+
+                            // Push history state
+                            history.pushState({ type: 'video' }, '', window.location.hash);
+                        };
+
+                        if (imgWrapper) imgWrapper.addEventListener('click', playHandler);
+                        watchLink.addEventListener('click', playHandler);
+                    } else {
+                        // Fallback for profile links: open in new tab
+                        const clickHandler = (e) => {
                             e.preventDefault();
                             e.stopPropagation();
                             window.open(url, '_blank');
-                        });
+                        };
+                        if (imgWrapper) imgWrapper.addEventListener('click', clickHandler);
+                        watchLink.addEventListener('click', clickHandler);
                     }
                 }
             }
@@ -806,6 +1152,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Run on initial load
+    updateLanguage(currentLang);
     initProjectThumbnails();
     initScrollReveal();
 
