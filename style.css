@@ -1828,6 +1828,12 @@ html[dir="ltr"] .btn-primary i {
     body.light-theme .mobile-bottom-nav-item.active i {
         filter: drop-shadow(0 0 6px rgba(99, 102, 241, 0.3));
     }
+
+    /* Double crop iframe on mobile to crop out bottom Google Drive controls as well */
+    .video-container iframe {
+        top: -50px;
+        height: calc(100% + 100px);
+    }
 }
 
 /* -----------------------------------------
